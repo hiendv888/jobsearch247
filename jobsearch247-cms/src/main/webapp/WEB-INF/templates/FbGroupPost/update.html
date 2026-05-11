@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+    <title>Cập nhật bài đăng </title>
+    <content th:replace="fragments/init :: head"></content>
+    <style>
+        #errorMessage {
+            padding: 8px;
+            background-color: #ff816b;
+        }
+        .title {
+            font-size: 20px;
+        }
+
+        .block {
+            display: flex;
+        }
+        .block-2 {
+            margin-top: 10px;
+            line-height: 1.6;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .block-2-1 {
+            border: 1px dotted;
+            border-radius: 10px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+
+        }
+
+        .content {
+            padding: 10px;
+        }
+
+        .post-content {
+            border-radius: 3px;
+            max-width: 600px;
+            margin: 20px 20px 10px 25px;
+            border: 1px solid #f1f1f705;
+            background: #c6dcef17;
+        }
+
+        .comment {
+            margin-left: 15px;
+            margin-bottom: 10px;
+        }
+
+        .cmt-author {
+            font-size: 1.1em;
+            margin-top: 5px;
+            margin-left: 20px;
+        }
+
+        .cmt-content {
+            background: #efefef8f;
+            border-radius: 0 20px 20px 17px;
+            margin-left: 30px;
+            margin-right: 20px;
+        }
+
+        .form_update {
+            margin-left: 40px;
+            flex-grow: 1;
+            margin-top: 10px;
+            line-height: 1.6;
+        }
+
+        .author {
+            font-size: 1.3em;
+            margin-left: 10px;
+        }
+
+        .tags {
+            margin-left: 10px;
+            margin-top: 10px;
+            display: grid;
+        }
+
+        .input {
+            margin-top: 5px;
+            border-radius: 3px;
+            min-width: 100%;
+            border: 1px solid #908a8a;
+        }
+
+        .infor-title {
+            margin-left: 3px;
+        }
+
+        .submit {
+            margin-top: 10px;
+            display: grid;
+            margin-left: 10px;
+        }
+
+        .author-post {
+            margin-right: 24px;
+            font-size: 1.1em;
+            text-align: right;
+            margin-bottom: 10px;
+        }
+
+        .content-detail {
+            text-align: right;
+            margin-right: 25px;
+            margin-bottom: 10px;
+        }
+
+        .block-1 {
+            text-align: center;
+        }
+
+        .position-relative {
+            position: relative;
+        }
+
+        .form-update-1 {
+            min-width: 300px;
+        }
+
+
+    </style>
+</head>
+<body class="nav-md">
+<div class="container body">
+    <div class="main_container">
+        <input hidden id="application-context" th:value="@{/}">
+        <content th:replace="fragments/menu-bar :: content"></content>
+        <div class="top_nav">
+            <div class="nav_menu" style="background-color: seagreen">
+                <nav>
+                    <div class="nav toggle">
+                        <a id="menu_toggle"><i class="fa fa-bars"></i></a>
+                    </div>
+                    <div class="nav toggle" style="width: auto;padding-top: 10px">
+                        <b id="titlePage" style="font-size: x-large; color: white">Cập nhật bài đăng</b>
+                    </div>
+                    <ul class="nav navbar-nav navbar-right">
+                        <content th:replace="fragments/top-nav :: li_user"></content>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+        <div class="right_col" role="main" style="min-height: 100vh">
+            <div class="row breadcrumb-wrapper">
+                <div class="col-md-12 col-sm-12 col-xs-12 breadcrumb-wrapper">
+                    <ol class="breadcrumb breadcrumb-custom" style="background-color: #d7e2e4">
+                        <li class="breadcrumb-item active">Quản lý</li>
+                        <li class="breadcrumb-item" sec:authorize="hasAnyAuthority('ROLE_ADMIN','ROLE_PARTNER_ADMIN')">
+                            <a th:href="@{/fb-group-post/list}" data-toggle="tooltip" title="Trở Về Danh Sách" > Danh sách bài đăng </a>
+                        </li>
+                        <li class="breadcrumb-item active">Cập nhật</li>
+                    </ol>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-12 col-sm-12 col-xs-12">
+                    <div class="x_panel">
+                        <div class="x_content">
+                            <form style="margin-left: 5px; padding-bottom: 20px"  th:action="@{/fb-group-post/update}" method="GET" >
+                               <div class="block">
+                                   <div class="block-2">
+                                       <div class = "title block-1">
+                                           <span> Mã bài đăng </span>
+                                           <span th:text="${fbGroupPost.fbPostId}" style="font-size: 20px; color: #03aee2;"> </span>
+                                       </div>
+                                       <div class="block-2-1">
+                                           <div class="content post-content">
+                                               <span th:text="${fbGroupPost.postContentSegment}" readonly ></span>
+                                           </div>
+                                           <div>
+                                               <div class="author-post" >
+                                                   <span> Đăng trong </span>
+                                                   <span th:text="${fbGroupPost.fbGroupName}" style=" color: #03aee2;"></span>
+                                               </div>
+                                               <div class="content-detail">
+                                                   <span> <a th:href="${fbGroupPost.postLink}"
+                                                      target="_blank"> Xem chi tiết >> </a></span>
+                                               </div>
+                                           </div>
+                                       </div>
+                                   </div>
+                                   <div class="form_update">
+                                       <div class="title block-1">
+                                           <span>Thông tin lọc được </span>
+                                       </div>
+                                       <div class="form-update-1">
+                                           <input name = "id" th:value="${fbGroupPost.id}" hidden>
+                                           <div class="tags form-group">
+                                               <span class="infor-title"> Nghề nghiệp </span>
+                                               <input id = "job-id" th:field="${fbGroupPost.jobId}" hidden />
+                                               <div class=" position-relative">
+                                                   <input class="form-control" id = "job-name" th:field="${fbGroupPost.jobName}" autocomplete="off"/>
+                                               </div>
+                                           </div>
+                                           <div class="tags form-group">
+                                               <span class="infor-title"> Địa điểm </span>
+                                               <input id = "location-id" th:field="${fbGroupPost.locationId}" hidden />
+                                               <div class=" position-relative">
+                                                   <input  class="form-control" id = "location-name" th:field="${fbGroupPost.locationName}" autocomplete="off"/>
+                                               </div>
+                                           </div>
+                                           <div class="tags form-group">
+                                               <span class="infor-title"> Trạng thái xử lý dữ liệu </span>
+                                               <select  class="form-control selectpicker"
+                                                        th:field="${fbGroupPost.statusDataProcessOfPartner}">
+                                                   <option value="0">Không thể xử lý</option>
+                                                   <option value="1">Có thể xử lý và đã làm xong</option>
+                                               </select>
+                                           </div>
+                                           <div class="tags form-group">
+                                               <span class="infor-title"> Đánh giá hệ thống </span>
+                                               <select  class="form-control selectpicker" name = "statusSystemCheckPartner"
+                                                        th:field="${fbGroupPost.statusSystemCheckPartner}">
+                                                   <option value="0">Làm sai cả</option>
+                                                   <option value="1">Làm đúng</option>
+                                                   <option value="2">Làm sai địa điểm</option>
+                                                   <option value="3">Làm sai công việc</option>
+                                               </select>
+                                           </div>
+                                           <div class="col-xs-12">
+                                               <div class="form-group pull-left">
+                                                   <button type="submit" id="btnSubmit" class="btn btn-round btn-basic-yotel">Cập
+                                                       nhật
+                                                   </button>
+                                               </div>
+                                           </div>
+                                       </div>
+                                   </div>
+                               </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <content th:replace="fragments/footer :: content"></content>
+</div>
+<content th:replace="fragments/init :: script"></content>
+
+<!-- FastClick -->
+<script th:src="@{/resources/gentelella-master/vendors/fastclick/lib/fastclick.js}"></script>
+<!-- jQuery Tags Input -->
+<script th:src="@{/resources/gentelella-master/vendors/jquery.tagsinput/src/jquery.tagsinput.js}"></script>
+
+<script type="text/javascript">
+    var applicationContext = $('#application-context').val();
+    var location_autocomplete;
+
+    $.ajax({
+        url: applicationContext + "location-area/list/location",
+        type: 'GET',
+        headers: {
+            accept: 'application/json'
+        },
+        data: {},
+        success: function (result) {
+            location_autocomplete =
+                autocomplete(document.getElementById("location-name"), result,
+                    function (selectedValue) {
+                        $('#location-id').val(selectedValue);
+                    });
+        },
+    }).always(function (ketqua) {
+    });
+
+    var job_autocomplete;
+    $.ajax({
+        url: applicationContext + "job/listJob",
+        type: 'GET',
+        headers: {
+            accept: 'application/json'
+        },
+        data: {},
+        success: function (result) {
+            job_autocomplete =
+                autocomplete(document.getElementById("job-name"), result,
+                    function (selectedValue) {
+                        $('#job-id').val(selectedValue);
+                    });
+        },
+    }).always(function (ketqua) {
+    });
+
+</script>
+<script>
+    $('#btnSubmit')
+</script>
+
+
+<script>
+    $("#errorMessage").hide().fadeIn(0).delay(3000).fadeOut(500);
+</script>
+
+<script>
+
+
+</script>
+
+</body>
+
+</html>

@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+    <title>Gói cước của khách hàng</title>
+    <content th:replace="fragments/init :: head"></content>
+</head>
+<style>
+    #email_errors {
+        padding: 11px;
+        margin-bottom: 0px;
+        margin-top: 15px;
+    }
+    .autocomplete-items {
+        position: absolute;
+        border: 1px solid #d4d4d4;
+        border-bottom: none;
+        border-top: none;
+        z-index: 99;
+        /*position the autocomplete items to be the same width as the container:*/
+        top: 100%;
+        left: 0;
+        right: 0;
+    }
+    .autocomplete-items div {
+        padding: 10px;
+        cursor: pointer;
+        background-color: #fff;
+        border-bottom: 1px solid #d4d4d4;
+    }
+
+</style>
+<body class="nav-md">
+<input type="hidden" id="application-context" th:value="@{/}"/>
+<div class="container body">
+    <div class="main_container">
+        <content th:replace="fragments/menu-bar :: content"></content>
+        <div class="top_nav">
+            <div class="nav_menu" style="background-color: seagreen">
+                <nav>
+                    <div class="nav toggle">
+                        <a id="menu_toggle"><i class="fa fa-bars"></i></a>
+                    </div>
+                    <div class="nav toggle" style="width: auto;padding-top: 10px">
+                        <b id="titlePage" style="font-size: x-large; color: white">Gói cước của khách hàng</b>
+                    </div>
+                    <div class="nav navbar-nav navbar-right">
+                        <content th:replace="fragments/top-nav :: li_user"></content>
+                    </div>
+                </nav>
+            </div>
+        </div>
+        <div class="right_col" role="main" style="min-height: 100vh">
+            <div class="row">
+                <div class="col-md-12 col-sm-12 col-xs-12">
+                    <div class="x_panel">
+                        <div class="x_content">
+<!--                            <form role="form" th:action="@{/customer-service-package/search}"-->
+<!--                                  method="GET">-->
+<!--                                <div>-->
+<!--                                    <div  class="row">-->
+<!--                                        <div class="col-lg-3 col-sm-4 col-xs-12">-->
+<!--                                            <label>Từ ngày - Đến ngày</label>-->
+<!--                                            <div class="input-prepend input-group">-->
+<!--                                <span class="add-on input-group-addon"><i-->
+<!--                                        class="glyphicon glyphicon-calendar fa fa-calendar"></i></span>-->
+<!--                                                <input type="text" name="from_date" id="from_date" hidden="true"-->
+<!--                                                       th:value="${from_date}"/>-->
+<!--                                                <input type="text" name="to_date" id="to_date" hidden="true" th:value="${to_date}"/>-->
+<!--                                                <input type="text" style="width: 100%" name="date_range" id="reservationtime"-->
+<!--                                                       class="form-control span4"-->
+<!--                                                       value="08/01/2013 - 08/01/2013" th:value="${from_date} + ' - ' + ${to_date}"-->
+<!--                                                       readonly="readonly"/>-->
+<!--                                            </div>-->
+<!--                                        </div>-->
+<!--                                        <div class="col-lg-3 col-sm-4 col-xs-12">-->
+<!--                                            <label>Số điện thoại</label>-->
+<!--                                            <div>-->
+<!--                                                <input class="form-control" name="phone_number" type="text" placeholder="Số điện thoại" th:value="${phone_number}" >-->
+<!--                                            </div>-->
+<!--                                        </div>-->
+<!--                                        <div class="col-lg-3 col-xs-4 col-sm-4">-->
+<!--                                            <label>&nbsp;</label>-->
+<!--                                            <div>-->
+<!--                                                <button type="submit" id="btnSearch" class="btn btn-round btn-basic-yotel"><i-->
+<!--                                                        class="fa fa-search"></i>-->
+<!--                                                    Tìm kiếm-->
+<!--                                                </button>-->
+<!--                                            </div>-->
+<!--                                        </div>-->
+<!--                                    </div>-->
+<!--                                </div>-->
+<!--                            </form>-->
+                            <div class="panel-table-wrapper custom-scroll" style="overflow-x:auto;">
+                                <table class="table table-responsive table-striped table-bordered table-hover">
+                                    <thead>
+                                    <th>Stt</th>
+                                    <th>Tên</th>
+                                    <th>Số điện thoại</th>
+                                    <th>Khu vực</th>
+                                    <th>Ngày đăng kí</th>
+                                    <th>Ngày hết hạn</th>
+                                    <th>Trạng thái</th>
+                                    </thead>
+                                    <tbody th:if="${customerSPPage.content} != null">
+                                    <tr th:each="eachRow, iterStat : ${customerSPPage.content}">
+                                        <td th:text="${iterStat.count}"></td>
+                                        <td style="min-width: 150px;" th:text="${eachRow.fullName}"></td>
+                                        <td style="min-width: 150px" th:text="${eachRow.phoneNumber}"></td>
+                                        <td style="min-width: 150px" th:text="${eachRow.locationName}"></td>
+                                        <td th:text="${#dates.format(eachRow.lastRegister, 'dd/MM/yyyy HH:mm:ss')}"></td>
+                                        <td th:text="${#dates.format(eachRow.expiredTime, 'dd/MM/yyyy HH:mm:ss')}"></td>
+                                        <td>
+                                            <span th:if="${eachRow.status} == 'Chưa hết hạn'" style="color: blue">Chưa hết hạn</span>
+                                            <span th:if="${eachRow.status} == 'Sắp hết hạn'" style="color: orange">Sắp hết hạn</span>
+                                            <span th:if="${eachRow.status} == 'Đã hết hạn'" style="color: red">Đã hết hạn</span>
+                                        </td>
+                                    </tr>
+                                    <tr th:if="${#lists.isEmpty(customerSPPage.content)}">
+                                        <td colspan="11" class="text-center thin-color"
+                                            style="font-size: .9em;">--- Danh sách trống ---
+                                        </td>
+                                    </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <content th:replace="fragments/panigator :: content(page = ${customerSPPage})"></content>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- row -->
+        </div>
+    </div>
+    <content th:replace="fragments/footer :: content"></content>
+</div>
+<!-- /#wrapper -->
+
+<content th:replace="fragments/init :: script"></content>
+
+</body>
+
+</html>

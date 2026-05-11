@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+    <title>Chi tiết bài đăng </title>
+    <content th:replace="fragments/init :: head"></content>
+    <style>
+        #errorMessage {
+            padding: 8px;
+            background-color: #ff816b;
+        }
+
+        span.fa.fa-facebook-square {
+            margin-inline-start: 30px;
+            font-size: 20px;
+        }
+
+        .fbGroupName {
+            color: #03aee2;
+            margin-left: 5px;
+        }
+
+        .block-2 {
+            font-size: 18px;
+            margin-top: 20px;
+            margin-left: 20px;
+        }
+
+        .info-icon {
+            margin-left: 20px;
+        }
+
+        .info-text {
+            margin-left: 3px;
+        }
+
+        .block-3 {
+            margin-top: 10px;
+            margin-left: 15px;
+            margin-right: 10px;
+            display: flex;
+        }
+        .block-3-1 {
+            width: 50%;
+            line-height: 1.9;
+            border-radius: 10px;
+            background: #efefef;
+        }
+
+        .block-3-2 {
+            width: 50%;
+            margin-top: 2px;
+            margin-left: 10px;
+        }
+
+        .segment {
+            margin-top: 7px;
+            padding: 10px;
+        }
+
+        .postContent {
+            font-size: 18px;
+            margin-top: 20px;
+        }
+
+        .tags-content {
+            margin-left: 10px;
+            padding : 7px;
+            word-break: break-word;
+        }
+
+        .info-title {
+            color: darkgrey;
+        }
+
+        .id {
+            font-size: 1.1em;
+            font-weight: 600;
+            margin-left: 5px;
+        }
+
+        .postContent {
+            font-size: 1.2em;
+            margin-left: 20px;
+        }
+
+        .tags {
+            border: 1px solid #e0e0e0;
+            border-radius: 7px;
+            padding: 10px;
+        }
+
+        .tags1 {
+            margin-top: 10px;
+        }
+
+        .btn-back {
+            margin-top: 15px;
+            margin-left: 7px;
+        }
+    </style>
+</head>
+<body class="nav-md">
+<div class="container body">
+    <div class="main_container">
+        <input hidden id="application-context" th:value="@{/}">
+        <content th:replace="fragments/menu-bar :: content"></content>
+        <div class="top_nav">
+            <div class="nav_menu" style="background-color: seagreen">
+                <nav>
+                    <div class="nav toggle">
+                        <a id="menu_toggle"><i class="fa fa-bars"></i></a>
+                    </div>
+                    <div class="nav toggle" style="width: auto;padding-top: 10px">
+                        <b id="titlePage" style="font-size: x-large; color: white">Chi tiết bài đăng</b>
+                    </div>
+                    <ul class="nav navbar-nav navbar-right">
+                        <content th:replace="fragments/top-nav :: li_user"></content>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+        <div class="right_col" role="main" style="min-height: 100vh">
+            <div class="row breadcrumb-wrapper">
+                <div class="col-md-12 col-sm-12 col-xs-12 breadcrumb-wrapper">
+                    <ol class="breadcrumb breadcrumb-custom" style="background-color: #d7e2e4">
+                        <li class="breadcrumb-item active">Quản lý</li>
+                        <li class="breadcrumb-item">
+                            <a th:href="@{/fb-group-post/list}" data-toggle="tooltip" > Danh sách bài đăng </a>
+                        </li>
+                        <li class="breadcrumb-item active">Chi tiết</li>
+                    </ol>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-12 col-sm-12 col-xs-12">
+                    <div class="x_panel">
+                        <div class="x_content">
+                            <form style="margin-left: 5px" th:object="${fbGroupPost}" >
+                                <div style="font-size: 20px; margin-left: 20px">
+                                    <span class="info-title"> Mã </span>
+                                    <span class="id" th:text="*{id}"> </span>
+                                    <span class="fa fa-facebook-square"></span>
+                                    <span > <a class="fbGroupName" th:text="*{fbGroupName}" th:href="*{postLink}" target="_blank"> </a></span>
+                                </div>
+                                <div class="block-2">
+                                    <span class="fa fa-user"> </span>
+                                    <span class="info-text postAuthorUrl"> <a  th:text="*{postAuthor}" th:href="*{postAuthorUrl}" target="_blank" title="Link facebook"> </a> </span>
+                                    <span class="fa fa-map-marker info-icon"> </span>
+                                    <span class="info-text" th:text="${fbGroupPost.locationName == '' || fbGroupPost.locationName == null ? 'Đang cập nhập' : fbGroupPost.locationName }"> </span>
+                                    <span class="fa fa-suitcase info-icon"> </span>
+                                    <span class="info-text" th:text="${fbGroupPost.jobName == '' || fbGroupPost.jobName == null ? 'Đang cập nhập' : fbGroupPost.jobName }"> </span>
+                                </div>
+
+                                <div class="postContent info-title"> Nội dung bài đăng </div>
+                                <div class ="block-3">
+                                    <div class="col-lg-6 col-xs-12 block-3-1" >
+                                        <div class= "segment" th:text="*{postContentSegment}" readonly ></div>
+                                    </div>
+                                    <div class="col-lg-6 col-xs-12 block-3-2" >
+                                        <div class="tags">
+                                            <span class="fa fa-tags"></span>
+                                            <span class="info-title"> Nghề nghiệp </span>
+                                            <div class="tags-content" th:text="*{jobTags}"> </div>
+                                        </div>
+                                        <div class="tags tags1">
+                                            <span class="fa fa-tags"></span>
+                                            <span class="info-title" >Địa điểm</span>
+                                            <div class="tags-content" th:text="*{locationTags}"> </div>
+                                        </div>
+                                        <div class="tags tags1">
+                                            <span class="fa fa-tags"></span>
+                                            <span class="info-title"> Lương </span>
+                                            <div class="tags-content" th:text="*{salaryTags}"> </div>
+                                        </div>
+                                        <div class="tags tags1">
+                                            <span class="fa fa-tags"></span>
+                                            <span class="info-title"> Tổ chức </span>
+                                            <div class="tags-content" th:text="*{orgTags}"> </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12">
+                                    <div class="form-group pull-left">
+                                        <a th:href="@{/fb-group-post/list}" class="btn btn-round btn-cancel-yotel btn-back">Quay lại</a>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+        </div>
+    </div>
+    <content th:replace="fragments/footer :: content"></content>
+</div>
+<content th:replace="fragments/init :: script"></content>
+
+<!-- FastClick -->
+<script th:src="@{/resources/gentelella-master/vendors/fastclick/lib/fastclick.js}"></script>
+<!-- jQuery Tags Input -->
+<script th:src="@{/resources/gentelella-master/vendors/jquery.tagsinput/src/jquery.tagsinput.js}"></script>
+
+<script type="text/javascript">
+    var APPLICATION_CONTEXT = $('#application-context').val();
+
+    function initJobTags(inputValue) {
+        var jobInput = $('#listJobTags');
+        jobInput.val(inputValue);
+        jobInput.tagsInput({
+            width: 'auto',
+            defaultText: 'Thêm từ',
+            height: '300px',
+            allowDuplicates: false,
+        });
+    }
+
+    $.ajax({
+        url: APPLICATION_CONTEXT + "job/listJobTags/" + $('#job-id').val(),
+        method: 'POST',
+        headers: {
+            Accept: "application/json",
+        },
+        success: function (response) {
+            initJobTags(response.join(','));
+        }
+    })
+
+    $(document).ready(function () {
+        $('.addForm').bootstrapValidator({
+            feedbackIcons: {
+                valid: 'glyphicon glyphicon-ok',
+                invalid: 'glyphicon glyphicon-remove',
+                validating: 'glyphicon glyphicon-refresh'
+            },
+            fields: {
+                name: {
+                    validators: {
+                        notEmpty: {
+                            message: 'Tên nghề nghiệp không được bỏ trống'
+                        },
+                        stringLength: {
+                            min: 0,
+                            max: 50,
+                            message: 'Tên nghề nghiệp lớn hơn 50 kí tự'
+                        }
+                    }
+                }
+            }
+        })
+    })
+</script>
+<script>
+
+</script>
+
+
+<script>
+    $("#errorMessage").hide().fadeIn(0).delay(3000).fadeOut(500);
+</script>
+
+<script>
+
+
+</script>
+
+</body>
+
+</html>

@@ -1,0 +1,26 @@
+{
+  "threads": [
+    {
+      "id":"ProcessSentErrorLog-002",
+      "order":111111,
+      "name":"sent error log to YOTEL APM server",
+      "className":"vn.yotel.thread.ProcessApmAgentSentLogs",
+      "autoStart":true,
+      "delayTime":60,
+      "params": {
+        "num-of-dispatcher":2,
+        "url":"http://apmapi.yotel.vn/yo-apm-server/apm/write_operation_log"
+      }
+    },
+    {
+      "id": "ProcessScanContentForPost-001",
+      "order": 2,
+      "name": "Process scan content for post",
+      "className": "vn.yotel.jobsearch247.scan_posts.thread.ProcessScanContentForPost",
+      "autoStart": true,
+      "delayTime": 10,
+      "params": {
+      }
+    }
+  ]
+}

@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+    <title>Cập nhật nghề nghiệp </title>
+    <content th:replace="fragments/init :: head"></content>
+    <style>
+        #errorMessage {
+            padding: 8px;
+            background-color: #ff816b;
+        }
+
+        .role-content {
+            border-radius: 7px;
+            padding: 11px 12px;
+            border: 1px solid #d4d4d4;
+        }
+
+        .role-content .label-role:last-child {
+            margin-bottom: 0;
+        }
+
+        .label-role span {
+            font-size: .8em !important;
+            letter-spacing: .1em;
+            cursor: pointer;
+            background: var(--main-color);
+            padding: 2px 5px;
+            color: #fff;
+            line-height: 1;
+            font-weight: 700;
+        }
+
+        .label-role input {
+            margin-top: 0;
+        }
+
+        .label-role {
+            display: flex;
+            align-items: center;
+        }
+
+        .label-role input {
+            margin-right: 7px;
+        }
+
+        @media (max-width: 767px) {
+            .label-role {
+                margin-bottom: 7px;
+            }
+
+            .label-role input {
+                height: unset !important;
+            }
+
+            .label-role span {
+                font-size: .85em !important;
+            }
+        }
+        .tagsinput {
+              border-radius: 10px;
+          }
+
+        .tag::after {
+            display: none;
+        }
+    </style>
+</head>
+<body class="nav-md">
+<div class="container body">
+    <div class="main_container">
+        <input hidden id="application-context" th:value="@{/}">
+        <content th:replace="fragments/menu-bar :: content"></content>
+        <div class="top_nav">
+            <div class="nav_menu" style="background-color: seagreen">
+                <nav>
+                    <div class="nav toggle">
+                        <a id="menu_toggle"><i class="fa fa-bars"></i></a>
+                    </div>
+                    <div class="nav toggle" style="width: auto;padding-top: 10px">
+                        <b id="titlePage" style="font-size: x-large; color: white">Cập nhật nghề nghiệp</b>
+                    </div>
+                    <ul class="nav navbar-nav navbar-right">
+                        <content th:replace="fragments/top-nav :: li_user"></content>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+        <div class="right_col" role="main" style="min-height: 100vh">
+            <div class="row breadcrumb-wrapper">
+                <div class="col-md-12 col-sm-12 col-xs-12 breadcrumb-wrapper">
+                    <ol class="breadcrumb breadcrumb-custom" style="background-color: #d7e2e4">
+                        <li class="breadcrumb-item active">Quản lý</li>
+                        <li class="breadcrumb-item">
+                            <a th:href="@{/job/list}" data-toggle="tooltip" title="Trở Về Danh Sách"> Danh sách nghề
+                                nghiệp </a>
+                        </li>
+                        <li class="breadcrumb-item active">Cập nhật</li>
+                    </ol>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-12 col-sm-12 col-xs-12">
+                    <div class="x_panel">
+                        <div class="x_content">
+                            <form class="updateForm" th:object="${jobEdit}" th:action="@{/job/update}"
+                                  method="GET" >
+                                <div class="alert alert-danger" id="errorMessage"
+                                     style="text-align:left; color: white; font-weight: bold; font-size: 13px;"
+                                     th:each="err: ${#fields.errors('*')}" th:text="${err}"></div>
+                                <div class="col-lg-6 col-xs-12">
+                                    <input id="job-id" hidden th:field="*{id}">
+                                    <div class="form-group">
+                                        <label style="display: inline-flex;">Tên nghề nghiệp</label>
+                                        <div>
+                                            <input class="form-control" type="text" required th:field="*{name}"/>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label style="display: inline-flex;">Thẻ liên quan</label>
+                                        <div  style="min-height: 300px;">
+                                            <input id="listJobTags" type="text" name='listJobTags'
+                                                   class="tags form-control"/>
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label style="display: inline-flex;">Mô tả</label>
+                                        <div>
+                                            <input class="form-control" type="text"  th:field="*{infor}"/>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Trạng thái</label>
+                                        <div>
+                                            <select class="form-control selectpicker" id="form-field-status"
+                                                    th:field="*{status}">
+                                                <option value="0">Ngừng hoạt động</option>
+                                                <option value="1">Hoạt động</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label style="display: inline-flex;">Thuộc công việc</label>
+                                        <div>
+                                            <input id = "parent-id" th:field="*{parentId}" hidden />
+                                            <input  class="form-control" id = "job-name" name = "jobName" th:field="*{parentName}" autocomplete="off"/>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12">
+                                    <div class="form-group pull-left">
+                                        <button type="submit" id="btnSubmit" class="btn btn-round btn-basic-yotel">Cập
+                                            nhật
+                                        </button>
+                                        <a href="#" onclick=" window.history.go(-1);" class="btn btn-round btn-cancel-yotel">Hủy bỏ</a>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <content th:replace="fragments/footer :: content"></content>
+</div>
+<content th:replace="fragments/init :: script"></content>
+
+<!-- FastClick -->
+<script th:src="@{/resources/gentelella-master/vendors/fastclick/lib/fastclick.js}"></script>
+<!-- jQuery Tags Input -->
+<script th:src="@{/resources/gentelella-master/vendors/jquery.tagsinput/src/jquery.tagsinput.js}"></script>
+
+<script type="text/javascript">
+    var APPLICATION_CONTEXT = $('#application-context').val();
+
+    function initJobTags(inputValue) {
+        var jobInput = $('#listJobTags');
+        jobInput.val(inputValue);
+        jobInput.tagsInput({
+            width: 'auto',
+            defaultText: 'Thêm từ',
+            height: '300px',
+            allowDuplicates: false,
+        });
+    }
+
+    $.ajax({
+        url: APPLICATION_CONTEXT + "job/listJobTags/" + $('#job-id').val(),
+        method: 'POST',
+        headers: {
+            Accept: "application/json",
+        },
+        success: function (response) {
+            initJobTags(response.join(','));
+        }
+    })
+
+    var job_autocomplete;
+    $.ajax({
+        url: APPLICATION_CONTEXT + "job/listJob",
+        type: 'GET',
+        headers: {
+            accept: 'application/json'
+        },
+        data: {},
+        success: function (result) {
+            job_autocomplete =
+                autocomplete(document.getElementById("job-name"), result,
+                    function (selectedValue) {
+                        $('#parent-id').val(selectedValue);
+                    });
+        },
+    }).always(function (ketqua) {
+    });
+
+    $(document).ready(function () {
+        $('.addForm').bootstrapValidator({
+            feedbackIcons: {
+                valid: 'glyphicon glyphicon-ok',
+                invalid: 'glyphicon glyphicon-remove',
+                validating: 'glyphicon glyphicon-refresh'
+            },
+            fields: {
+                name: {
+                    validators: {
+                        notEmpty: {
+                            message: 'Tên nghề nghiệp không được bỏ trống'
+                        },
+                        stringLength: {
+                            min: 0,
+                            max: 50,
+                            message: 'Tên nghề nghiệp lớn hơn 50 kí tự'
+                        }
+                    }
+                }
+            }
+        })
+    })
+</script>
+<script>
+
+</script>
+
+
+<script>
+    $("#errorMessage").hide().fadeIn(0).delay(3000).fadeOut(500);
+</script>
+
+<script>
+
+
+</script>
+
+</body>
+
+</html>

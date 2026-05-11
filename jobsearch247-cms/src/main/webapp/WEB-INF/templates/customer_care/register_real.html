@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+    <title>Chi tiết yêu cầu đăng ký</title>
+    <content th:replace="fragments/init :: head"></content>
+    <link href="https://code.jquery.com/ui/1.10.4/themes/ui-lightness/jquery-ui.css"
+          rel="stylesheet">
+    <script src="https://code.jquery.com/jquery-1.10.2.js"></script>
+    <script src="https://code.jquery.com/ui/1.10.4/jquery-ui.js"></script>
+    <style>
+        #errorMessage {
+            padding: 8px;
+            background-color: #ff816b;
+        }
+
+        .role-content {
+            border-radius: 7px;
+            padding: 11px 12px;
+            border: 1px solid #d4d4d4;
+        }
+
+        .role-content .label-role:last-child {
+            margin-bottom: 0;
+        }
+
+        .label-role span {
+            font-size: .8em !important;
+            letter-spacing: .1em;
+            cursor: pointer;
+            background: var(--main-color);
+            padding: 2px 5px;
+            color: #fff;
+            line-height: 1;
+            font-weight: 700;
+        }
+
+        .label-role input {
+            margin-top: 0;
+        }
+
+        .label-role {
+            display: flex;
+            align-items: center;
+        }
+
+        .label-role input {
+            margin-right: 7px;
+        }
+
+        @media (max-width: 767px) {
+            .label-role {
+                margin-bottom: 7px;
+            }
+
+            .label-role input {
+                height: unset !important;
+            }
+
+            .label-role span {
+                font-size: .85em !important;
+            }
+        }
+
+        .tagsinput {
+            border-radius: 10px;
+        }
+
+        .tag::after {
+            display: none;
+        }
+
+        .bold {
+            font-weight: 600;
+        }
+
+        .badge {
+            font-weight: 600;
+            font-size: .95em;
+            padding: 3px 6px;
+        }
+
+        .badge.success {
+            background: var(--success-color);
+        }
+
+        .badge.normal {
+            background: #b0b0b0;
+        }
+
+        .badge.warning {
+            background: #f00303;
+        }
+
+        .table-title {
+            font-size: 20px;
+            line-height: 1;
+            color: #06b206;
+        }
+
+        .require-tbl {
+            width: calc(100% - 20px);
+            padding-right: 20px;
+
+        }
+
+        .basic-tbl {
+            background: #f7f7f7;
+        }
+
+        .basic-tbl tr td {
+            padding: 10px 15px;
+        }
+
+        .reuqire-data {
+            max-width: 250px;
+            word-break: break-word;
+        }
+
+        .verify-wrapper {
+            background: #f7f7f7;
+            padding: 15px 15px 5px 15px;
+        }
+
+        .verify-tbl {
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        .basic-tbl tr:not(:last-child) td, .verify-tbl tr:not(:last-child) td, .verify-tbl thead tr td {
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .verify-tbl tr td:first-child {
+            padding-left: 0;
+        }
+
+        .verify-tbl tr td:last-child {
+            padding-right: 0;
+        }
+
+        .verify-phone {
+            margin-top: 15px;
+            font-size: 1.15em;
+        }
+
+        .verify-phone--error {
+            background: #ffd4d4;
+            color: red;
+            padding: 6px 10px;
+        }
+
+        .verify-phone--success {
+            background: #dcffdc;
+            color: #009100;
+            padding: 6px 10px;
+        }
+
+        .action-confirm {
+            padding: 10px 5px;
+            margin-top: 10px;
+            text-align: center;
+            border-top: 1px dashed gray;
+        }
+
+        .table-title {
+            padding-bottom: 5px;
+        }
+
+        .btn-confirm {
+            padding: 5px 10px;
+            background: #06b206;
+            color: #fff;
+            border-radius: 5px;
+            border: none;
+        }
+        .btn-pending, .btn-pending:hover {
+            padding: 5px 10px;
+            background: #ff7800;
+            color: #fff;
+            border-radius: 5px;
+            border: none;
+            margin-left: 5px;
+        }
+        .btn-confirm, .btn-pending, .btn-reject {
+            display: inline-flex;
+            align-items: center;
+        }
+        .action-reject {
+            border: 1px solid #e6e6e6;
+            border-radius: 5px;
+            margin-top: 15px;
+            margin-bottom: 10px;
+        }
+
+        .reject-title {
+            background: #ffdfdf;
+            color: red;
+            padding: 7px 10px;
+            text-align: center;
+            font-size: 1.2em;
+        }
+
+        .reject-content {
+            padding: 15px;
+        }
+
+        .btn-reject {
+            padding: 5px;
+            background: #ff4a4a;
+            border-radius: 5px;
+            border: none;
+            color: #fff;
+        }
+
+        .btn-confirm, .btn-reject {
+            min-width: 100px;
+            text-align: center;
+        }
+        .btn-icon {
+            font-size: 17px;
+            margin-right: 5px;
+        }
+        .x_panel {
+            padding-bottom: 10px;
+        }
+
+        .badge {
+            font-weight: 600;
+            font-size: .95em;
+            padding: 2px 6px;
+        }
+
+        .badge.success {
+            background: var(--success-color);
+        }
+
+        .text-success {
+            color: green;
+        }
+
+        .text-warning {
+            color: #ffa700;
+        }
+
+        .text-error {
+            color: #f00303;
+        }
+
+        .badge.normal {
+            background: #b0b0b0;
+        }
+
+        .badge.warning {
+            background: #ffa700;
+        }
+
+        .badge.error {
+            background: #f00303;
+        }
+
+        .result-wrapper {
+            padding: 0;
+            padding-right: 10px;
+        }
+
+        .result-wrapper, .result-wrapper table {
+            background: #fff;
+        }
+
+        .result-content-wrapper {
+            border: 1px solid #06b206;
+            border-radius: 5px;
+        }
+
+        .result-content {
+            padding: 15px 20px;
+        }
+        .pay-notice {
+            font-size: .95em;
+            color: gray;
+        }
+        .pay-waiting-title {
+            color: #ff7800;
+            text-align: center;
+        }
+        .pay-waiting-title > i {
+            margin-right: 10px;
+        }
+    </style>
+</head>
+<body class="nav-md">
+<input hidden id="application-context" th:value="@{/}">
+
+<div class="container body">
+    <div class="main_container">
+        <content th:replace="fragments/menu-bar :: content"></content>
+        <div class="top_nav">
+            <div class="nav_menu" style="background-color: seagreen">
+                <nav>
+                    <div class="nav toggle">
+                        <a id="menu_toggle"><i class="fa fa-bars"></i></a>
+                    </div>
+                    <div class="nav toggle" style="width: auto;padding-top: 10px">
+                        <b id="titlePage" style="font-size: x-large; color: white">Chi tiết yêu cầu đăng ký</b>
+                    </div>
+                    <ul class="nav navbar-nav navbar-right">
+                        <content th:replace="fragments/top-nav :: li_user"></content>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+        <div class="right_col" role="main" style="min-height: 100vh">
+            <div class="row breadcrumb-wrapper">
+                <div class="col-md-12 col-sm-12 col-xs-12 breadcrumb-wrapper">
+                    <ol class="breadcrumb breadcrumb-custom" style="background-color: #d7e2e4">
+                        <li class="breadcrumb-item active">Quản lý</li>
+                        <li class="breadcrumb-item">
+                            <a th:href="@{/customer-care/request-register}" data-toggle="tooltip"
+                               title="Trở Về Danh Sách"> CSKH </a>
+                        </li>
+                        <li class="breadcrumb-item active">Chi tiết yêu cầu đăng ký</li>
+                    </ol>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-12 col-sm-12 col-xs-12">
+                    <div class="x_panel">
+                        <div class="x_content">
+                            <form class="updateForm"
+                                  th:action="@{/customer-care/request-register/{id}/approve(id=${customerRequire.id}, isPayWaiting=false)}"
+                                  method="POST">
+                                <div class="row">
+                                    <div class="col-lg-6  col-md-6 col-xs-12 col-sm-12">
+                                        <input type="hidden" name="" value="">
+                                        <table class="require-tbl basic-tbl" th:object="${customerRequire}">
+                                            <tr>
+                                                <td>Mã đăng ký</td>
+                                                <td><span class="bold" th:text="*{requireCode}"></span></td>
+                                            </tr>
+                                            <tr>
+                                                <td>UserId</td>
+                                                <td>
+                                                    <span th:if="${customerRequire.customerUserId != null}"
+                                                          th:text="*{customerUserId}"></span>
+                                                    <span th:if="${customerRequire.customerUserId == null}"
+                                                          class="badge normal">Hiện chưa đk tài khoản</span>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>SĐT</td>
+                                                <td><span class="bold" th:text="*{phoneNumber}"></span></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Họ tên</td>
+                                                <td><span class="" th:text="*{fullName}"></span></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Data</td>
+                                                <td class="reuqire-data"><span class="" th:text="*{requireData}"></span>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>IP</td>
+                                                <td><span class="" th:text="*{ip}"></span></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Ngày tạo</td>
+                                                <td><span class=""
+                                                          th:text="*{#dates.format(createdTime, 'dd/MM/yyyy HH:mm:ss')}"></span>
+                                                </td>
+                                            </tr>
+                                        </table>
+                                    </div>
+                                    <div class="col-lg-6  col-md-6 col-xs-12 col-sm-12 verify-wrapper"
+                                         th:if="${customerRequire.status != 2}">
+                                        <div class="table-title">Thông tin xác thực</div>
+                                        <table th:if="${servicePackageRequire != null}"
+                                               class="verify-tbl basic-tbl">
+                                            <thead>
+                                            <tr>
+                                                <td>Thông tin</td>
+                                                <td>Thời điểm đăng ký</td>
+                                                <td>Hệ thống hiện tại</td>
+                                            </tr>
+                                            </thead>
+                                            <tbody>
+                                            <tr>
+                                                <td>Mã gói dịch vụ</td>
+                                                <td><span class="bold"
+                                                          th:text="${servicePackageRequire.servicePackageCode}"></span>
+                                                <td>
+                                                    <span th:if="${servicePackageVerify != null}" class="bold"
+                                                          th:text="${servicePackageVerify.code}"></span>
+                                                    <span th:if="${servicePackageVerify == null}">Không thể tìm thấy gói DV</span>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>Khu vực</td>
+                                                <td><span class="bold"
+                                                          th:text="${servicePackageRequire.locationName}"></span></td>
+                                                <td>
+                                                    <span class="bold" th:if="${servicePackageVerify != null}"
+                                                          th:text="${servicePackageVerify.locationName}"></span>
+                                                    <span style="color: gray" th:if="${servicePackageVerify == null}">Không thể tìm thấy gói DV</span>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>Giá</td>
+                                                <td>
+                                                    <span class="bold" th:text="${#numbers.formatCurrency(servicePackageRequire.price)}"></span>
+                                                </td>
+                                                <td>
+                                                    <span class="bold" th:if="${servicePackageVerify != null}"
+                                                          th:text="${#numbers.formatCurrency(servicePackageVerify.price)}"></span>
+                                                    <span style="color: gray" th:if="${servicePackageVerify == null}">Không thể tìm thấy gói DV</span>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>Tổng tiền</td>
+                                                <td>
+                                                    <span class="bold" th:text="${#numbers.formatCurrency(servicePackageRequire.payment)}"></span>
+                                                </td>
+                                                <td>
+                                                    <span class="bold" th:if="${servicePackageVerify != null}"
+                                                          th:text="${#numbers.formatCurrency(servicePackageVerify.duration *
+                                                           servicePackageVerify.price)}"></span>
+                                                    <span style="color: gray" th:if="${servicePackageVerify == null}">Không thể tìm thấy gói DV</span>
+                                                </td>
+                                            </tr>
+                                            </tbody>
+                                        </table>
+                                        <div class="verify-phone verify-phone--success"
+                                             th:if="${isCreateNewUser && isVerifyNewUser}">
+                                            Có thể tạo tài khoản từ số điện thoại <span class="bold"
+                                                                                        th:text="${customerRequire.phoneNumber}"></span>
+                                        </div>
+                                        <div class="verify-phone verify-phone--error"
+                                             th:if="${isCreateNewUser && !isVerifyNewUser}">
+                                            Số điện thoại <span class="bold"
+                                                                th:text="${customerRequire.phoneNumber}"></span>
+                                            đã được đăng ký
+                                        </div>
+                                        <div class="verify-phone verify-phone--error"
+                                             th:if="${servicePackageVerify == null}">
+                                            Không thể tìm thấy gói dịch vụ
+                                        </div>
+                                        <div th:if="${customerRequire.status == 3}" class="pay-waiting-title">
+                                            <i class="fa fa-hourglass-half"></i>Đang đợi xác thực thanh toán
+                                        </div>
+                                        <div class="action-confirm"
+                                             th:if="${!(isCreateNewUser && !isVerifyNewUser) && customerRequire.status != 2 && servicePackageVerify != null}">
+                                            <button class="btn-confirm"><i class="fa fa-check btn-icon"></i>Đã thanh toán</button>
+                                            <a th:if="${customerRequire.status != 3}"
+                                               th:href="@{/customer-care/request-register/{id}/approve(id=${customerRequire.id}, isPayWaiting=true)}"
+                                               class="btn-pending">
+                                                <i class="fa fa-hourglass-half btn-icon"></i>Đợi xác thực
+                                            </a>
+                                        </div>
+                                        <div class="pay-notice">
+                                            <p>- Chú ý: Đợi xác thực là trường hợp khách hàng đã tiến hành chuyển khoản,
+                                                và phải mất 1 khoảng time để ngân hàng thực hiện xong (sẽ cho phép kh được dùng
+                                                <span th:text="${durationWhenPendingStr}"></span>)
+                                            </p>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-6  col-md-6 col-xs-12 col-sm-12 verify-wrapper result-wrapper"
+                                         th:if="${customerRequire.status == 2}">
+                                        <div class="result-content-wrapper">
+                                            <div class="result-content">
+                                                <div class="table-title">Thông tin kết quả</div>
+                                                <table th:if="${servicePackageRequire != null}"
+                                                       class="verify-tbl basic-tbl">
+                                                    <thead>
+                                                    </thead>
+                                                    <tbody>
+                                                    <tr>
+                                                        <td>Kết quả</td>
+                                                        <td>
+                                                        <span class="badge normal"
+                                                              th:if="${customerRequire.status == 0}">Chưa xử lý</span>
+                                                            <span class="badge warning"
+                                                                  th:if="${customerRequire.status == 1}">Đang xử lý</span>
+                                                            <span class="badge success"
+                                                                  th:if="${customerRequire.resultCode == 1}">Success</span>
+                                                            <span class="badge warning"
+                                                                  th:if="${customerRequire.resultCode == 0}">Fail by customer</span>
+                                                            <span class="badge error"
+                                                                  th:if="${customerRequire.resultCode == -1}">Fail by System</span>
+                                                        </td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td>Nội dung chi tiết</td>
+                                                        <td>
+                                                            <span th:if="${customerRequire.resultCode == 1}"
+                                                                  class="bold text-success"
+                                                                  th:text="${customerRequire.resultInfo}"></span>
+                                                            <span th:if="${customerRequire.resultCode == 0}"
+                                                                  class="bold text-warning"
+                                                                  th:text="${customerRequire.resultInfo}"></span>
+                                                            <span th:if="${customerRequire.resultCode == -1}"
+                                                                  class="bold text-error"
+                                                                  th:text="${customerRequire.resultInfo}"></span>
+                                                        </td>
+
+                                                    </tr>
+                                                    <tr>
+                                                        <td>Yêu cầu được tạo bởi</td>
+                                                        <td>
+                                                            <span th:if="${customerRequire.creatorType == 0}">Khách hàng</span>
+                                                            <span th:if="${customerRequire.creatorType == 1}">Nhân viên</span>
+                                                        </td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td>Người xử lý</td>
+                                                        <td class="bold" th:text="${customerRequire.handlerUser}"></td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td>Thời gian hoàn thành</td>
+                                                        <td th:text="${#dates.format(customerRequire.finishedTime, 'dd/MM/yyyy HH:mm:ss')}"></td>
+                                                    </tr>
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="action-block" th:if="${customerRequire.status != 2}">
+                                    <div class="action-reject">
+                                        <div class="reject-title">Từ chối phê duyệt</div>
+                                        <div class="row reject-content">
+                                            <div class="col col-md-4 col-sm-12">
+                                                <label>Mẫu lý do</label>
+                                                <select class="form-control" id="reason-template">
+                                                    <option>Không liên lạc được khách hàng</option>
+                                                    <option>Khách hàng không có nhu cầu</option>
+                                                    <option>Chờ xác thực thanh toán quá hạn</option>
+                                                    <option>Số điện thoại đã được đăng ký</option>
+                                                    <option>Nội dung gói dịch vụ đã được cập nhật</option>
+                                                </select>
+                                            </div>
+                                            <div class="col col-md-4 col-sm-12">
+                                                <label>Lý do</label>
+                                                <input id="reason-input" length="100" maxlength="100"
+                                                       class="form-control"/>
+                                            </div>
+                                            <div class="col col-md-4 col-sm-12">
+                                                <label>&nbsp;</label>
+                                                <div>
+                                                    <button type="button" class="btn-reject" id="btn-reject"
+                                                            th:data-href="@{/customer-care/request-register/{id}/reject(id=${customerRequire.id})}">
+                                                        <i class="fa fa-times btn-icon"></i>Hủy duyệt
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <content th:replace="fragments/footer :: content"></content>
+</div>
+<content th:replace="fragments/init :: script"></content>
+
+<!-- FastClick -->
+<script th:src="@{/resources/gentelella-master/vendors/fastclick/lib/fastclick.js}"></script>
+<!-- jQuery Tags Input -->
+<script th:src="@{/resources/gentelella-master/vendors/jquery.tagsinput/src/jquery.tagsinput.js}"></script>
+
+
+<script>
+    var applicationContext = $('#application-context').val();
+    init();
+
+    function init() {
+        initEvent();
+    }
+
+    function initEvent() {
+        setupReasonEvent();
+        setupEventReject();
+    }
+
+    function setupReasonEvent() {
+        let reasonSelect = $('#reason-template');
+        let reasonInput = $('#reason-input');
+        if (reasonSelect && reasonInput) {
+            reasonInput.val(reasonSelect.val());
+            reasonSelect.on('input', function (event) {
+                reasonInput.val(reasonSelect.val());
+            })
+        }
+    }
+
+    function setupEventReject() {
+        $('#btn-reject').on('click', function () {
+            let reason = $('#reason-input').val();
+            if (reason.length == 0) {
+                alert('Không được để trống lý do');
+                return;
+            }
+            window.location.href = $(this).attr('data-href') + '?reason=' + reason;
+        });
+    }
+</script>
+
+
+</body>
+
+</html>

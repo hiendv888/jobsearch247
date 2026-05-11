@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+    <title>Danh sách bài đăng</title>
+    <content th:replace="fragments/init :: head"></content>
+</head>
+<style>
+    #email_errors {
+        padding: 11px;
+        margin-bottom: 0px;
+        margin-top: 15px;
+    }
+    .autocomplete-items {
+        position: absolute;
+        border: 1px solid #d4d4d4;
+        border-bottom: none;
+        border-top: none;
+        z-index: 99;
+        /*position the autocomplete items to be the same width as the container:*/
+        top: 100%;
+        left: 0;
+        right: 0;
+    }
+
+    .autocomplete-items div {
+        padding: 10px;
+        cursor: pointer;
+        background-color: #fff;
+        border-bottom: 1px solid #d4d4d4;
+    }
+
+</style>
+<body class="nav-md">
+<input type="hidden" id="application-context" th:value="@{/}"/>
+<div class="container body">
+    <div class="main_container">
+        <content th:replace="fragments/menu-bar :: content"></content>
+        <div class="top_nav">
+            <div class="nav_menu" style="background-color: seagreen">
+                <nav>
+                    <div class="nav toggle">
+                        <a id="menu_toggle"><i class="fa fa-bars"></i></a>
+                    </div>
+                    <div class="nav toggle" style="width: auto;padding-top: 10px">
+                        <b id="titlePage" style="font-size: x-large; color: white">Danh sách bài đăng</b>
+                    </div>
+                    <div class="nav navbar-nav navbar-right">
+                        <content th:replace="fragments/top-nav :: li_user"></content>
+                    </div>
+                </nav>
+            </div>
+        </div>
+
+        <div class="right_col" role="main" style="min-height: 100vh">
+            <div class="row">
+                <div class="col-md-12 col-sm-12 col-xs-12">
+                    <div class="x_panel">
+                        <div class="x_content">
+                            <form role="form" th:action="@{/fb-group-post/search}"
+                                  method="GET">
+                                <div class="row">
+                                    <div class="col-lg-3 col-sm-6 col-xs-12">
+                                        <label>Từ ngày - Đến ngày</label>
+                                        <div class="input-prepend input-group">
+                                            <span class="add-on input-group-addon"><i
+                                            class="glyphicon glyphicon-calendar fa fa-calendar"></i></span>
+                                            <input type="text" name="from_date" id="from_date" hidden="true"
+                                                   th:value="${from_date}"/>
+                                            <input type="text" name="to_date" id="to_date" hidden="true" th:value="${to_date}"/>
+                                            <input type="text" style="width: 100%" name="date_range" id="reservationtime"
+                                                   class="form-control span4"
+                                                   value="08/01/2013 - 08/01/2013" th:value="${from_date} + ' - ' + ${to_date}"
+                                                   readonly="readonly"/>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-3 col-sm-6 col-xs-12">
+                                        <label>Mã số</label>
+                                        <div>
+                                            <input class="form-control" name="post_id" type="tel" placeholder="Mã bài đăng" th:value="${post_id}" >
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-3 col-sm-6 col-xs-12 autocomplete">
+                                        <label>Group</label>
+                                        <input id = "group_id" name="group_id" hidden/>
+                                        <input class="form-control autocomplete" name="group_name" id="group_name" type="text"
+                                               th:value="${group_name}" placeholder="Tên group" autocomplete="off">
+                                    </div>
+                                    <div class="col-lg-3 col-sm-6 col-xs-12 autocomplete">
+                                        <label>Nghề nghiệp</label>
+                                        <input id = "job_id" name="job_id" hidden/>
+                                        <input class="form-control autocomplete" name="job_name" id="job_name" type="text"
+                                               th:value="${job_name}" placeholder="Tên nghề nghiệp" autocomplete="off">
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="autocomplete col-lg-3 col-sm-6 col-xs-12">
+                                        <label>Địa điểm</label>
+                                        <input id = "location_id" name="location_id" hidden/>
+                                        <input class="form-control autocomplete" id="location_name" type="text" th:value="${location_name}"
+                                               name="location_name" autocomplete="off" placeholder="Tên địa điểm">
+                                    </div>
+                                    <div class="col-lg-3 col-sm-6 col-xs-12">
+                                        <label>Trạng thái</label>
+                                        <select class="form-control" name="searchStatus" id="searchStatus" th:value="${searchStatus}">
+                                            <option th:selected="${searchStatus == null}" value=""> Tất cả</option>
+                                            <option th:selected="${searchStatus == 2 }" value="2"> Xử lý lỗi</option>
+                                            <option th:selected="${searchStatus == 1 }" value="1"> Xử lý thành công</option>
+                                            <option th:selected="${searchStatus == 0 }" value="0"> Chưa xử lý</option>
+                                            <option th:selected="${searchStatus == 3 }" value="3"> Xử lý sai</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-lg-3 col-xs-6 col-sm-12">
+                                        <label>&nbsp;</label>
+                                        <div>
+                                            <button type="submit" id="btnSearch" class="btn btn-round btn-basic-yotel"><i
+                                                    class="fa fa-search"></i>
+                                                Tìm kiếm
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </form>
+                            <div class="panel-table-wrapper custom-scroll" style="overflow-x:auto;">
+                                <table class="table table-responsive table-striped table-bordered table-hover">
+                                    <thead>
+                                    <th>Stt</th>
+                                    <th>Mã bài đăng</th>
+                                    <th>Group</th>
+                                    <th>Ngày đăng</th>
+                                    <th>Nghề nghiệp</th>
+                                    <th>Địa điểm</th>
+                                    <th>TT xử lí <br> của hệ thống</th>
+                                    <th>TT xử lí <br> của CTV</th>
+                                    <th>Đánh giá của CTV</th>
+                                    <th>Last scan cmt</th>
+                                    <th>Chi tiết</th>
+                                    <th>Cập nhập</th>
+                                    </thead>
+                                    <tbody th:if="${fbGroupPostPage.content} != null">
+                                    <tr th:each="eachRow, iterStat : ${fbGroupPostPage.content}">
+                                        <td th:text="${iterStat.count}"></td>
+                                        <td th:text="${eachRow.fbPostId}"></td>
+                                        <td style="min-width: 150px" >
+                                            <a th:text="${eachRow.fbGroupName}" th:href="'https://www.facebook.com/groups/' + ${eachRow.fbGroupId}" target="_blank"> </a>
+                                        </td>
+                                        <td th:text="${#dates.format(eachRow.fbPostCreatedDate, 'dd/MM/yyyy')}"></td>
+
+                                        <td th:text="${eachRow.jobName}"></td>
+                                        <td th:text="${eachRow.locationName}"></td>
+                                        <td>
+                                            <div th:if="${eachRow.status == 0}"> Chưa xử lý</div>
+                                            <div th:if="${eachRow.status == 1}"> Xử lý thành công</div>
+                                            <div th:if="${eachRow.status == 2}"> Xử lý <lỗi></lỗi></div>
+                                            <div th:if="${eachRow.status == 3}"> Xử lý sai</div>
+                                        </td>
+                                        <td>
+                                            <div th:if="${eachRow.statusDataProcessOfPartner == 0}"> Không thể xử lý </div>
+                                            <div th:if="${eachRow.statusDataProcessOfPartner == 1}"> Đã xử lý </div>
+                                            <div th:if="${eachRow.statusDataProcessOfPartner == null}"> Chưa gán cho CTV </div>
+                                            <div th:if="${eachRow.statusDataProcessOfPartner == 2}"> Chưa xử lý </div>
+                                        </td>
+                                        <td>
+                                            <div th:if="${eachRow.statusSystemCheckPartner == 0}"> Làm lỗi</div>
+                                            <div th:if="${eachRow.statusSystemCheckPartner == 1}"> Làm đúng</div>
+                                            <div th:if="${eachRow.statusSystemCheckPartner == 2}"> Làm sai địa điểm</div>
+                                            <div th:if="${eachRow.statusSystemCheckPartner == 3}"> Làm sai công việc</div>
+                                        </td>
+                                        <td th:text="${#dates.format(eachRow.lastTimeScanCmt, 'dd/MM/yyyy')}"></td>
+                                        <td class="text-center">
+                                            <a th:href="@{'/fb-group-post/detail/' + ${eachRow.id}}">
+                                                <button type="button" class="btn btn-round btn-basic-yotel btn-sm-yotel"
+                                                        title="cụ thể"><i
+                                                        class="fa fa-eye"> </i>
+                                                </button>
+                                            </a>
+                                        </td>
+                                        <td class="text-center" data-title="Cập nhập">
+                                            <div>
+                                                <a th:href="@{'/fb-group-post/show/' + ${eachRow.id}}" th:target="_blank">
+                                                    <button type="button" class="btn btn-round btn-basic-yotel btn-sm-yotel"
+                                                            title="Chỉnh sửa"><i
+                                                            class="fa fa-edit"> </i>
+                                                    </button>
+                                                </a>
+                                            </div>
+                                        </td>
+                                    <tr th:if="${#lists.isEmpty(fbGroupPostPage.content)}">
+                                        <td colspan="11" class="text-center thin-color"
+                                            style="font-size: .9em;">--- Danh sách trống ---
+                                        </td>
+                                    </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <content th:replace="fragments/panigator :: content(page = ${fbGroupPostPage})"></content>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- row -->
+        </div>
+    </div>
+    <content th:replace="fragments/footer :: content"></content>
+</div>
+<!-- /#wrapper -->
+
+<content th:replace="fragments/init :: script"></content>
+<script>
+    $(document).ready(function () {
+        $('[data-toggle="tooltip"]').tooltip();
+    });
+
+    var applicationContext = $('#application-context').val();
+    var job_autocomplete;
+    $.ajax({
+        url: applicationContext + "job/listJob",
+        type: 'GET',
+        headers: {
+            accept: 'application/json'
+        },
+        data: {},
+        success: function (result) {
+            job_autocomplete =
+                autocomplete(document.getElementById("job_name"), result,
+                    function (selectedValue) {
+                        $('#job_id').val(selectedValue);
+                    });
+        },
+    }).always(function (ketqua) {
+    });
+
+    var location_autocomplete;
+    $.ajax({
+        url: applicationContext + "location-area/list/location",
+        type: 'GET',
+        headers: {
+            accept: 'application/json'
+        },
+        data: {},
+        success: function (result) {
+            location_autocomplete =
+                autocomplete(document.getElementById("location_name"), result,
+                    function (selectedValue) {
+                        $('#location_id').val(selectedValue);
+                    });
+        },
+    }).always(function (ketqua) {
+    });
+
+    var group_autocomplete;
+    $.ajax({
+        url: applicationContext + "fb_group/list/group",
+        type: 'GET',
+        headers: {
+            accept: 'application/json'
+        },
+        data: {},
+        success: function (result) {
+            location_autocomplete =
+                autocomplete(document.getElementById("group_name"), result,
+                    function (selectedValue) {
+                        $('#group_id').val(selectedValue);
+                    });
+        },
+    }).always(function (ketqua) {
+    });
+
+</script>
+
+<script type="text/javascript">
+
+    $('#reservationtime').daterangepicker({
+        timePicker: false,
+        "showDropdowns": true,
+        format: 'DD/MM/YYYY'
+    }, function (start, end, label) {
+        $('#from_date').val(start.format('DD/MM/YYYY'));
+        $('#to_date').val(end.format('DD/MM/YYYY'));
+    });
+</script>
+
+
+</body>
+
+</html>

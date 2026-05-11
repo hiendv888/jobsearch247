@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+    <title>Thêm mới tài khoản quét</title>
+    <content th:replace="fragments/init :: head"></content>
+    <style>
+        #errorMessage {
+            padding: 8px;
+            background-color: #ff816b;
+        }
+        .role-content {
+            border-radius: 7px;
+            padding: 11px 12px;
+            border: 1px solid #d4d4d4;
+        }
+        .role-content .label-role:last-child {
+            margin-bottom: 0;
+        }
+        .label-role span {
+            font-size: .8em!important;
+            letter-spacing: .1em;
+            cursor: pointer;
+            background: var(--main-color);
+            padding: 2px 5px;
+            color: #fff;
+            line-height: 1;
+            font-weight: 700;
+        }
+        .label-role input {
+            margin-top: 0;
+        }
+        .label-role {
+            display: flex;
+            align-items: center;
+        }
+        .label-role input {
+            margin-right: 7px;
+        }
+        @media(max-width: 767px) {
+            .label-role {
+                margin-bottom: 7px;
+            }
+            .label-role input {
+                height: unset!important;
+            }
+            .label-role span {
+                font-size: .85em!important;
+            }
+        }
+    </style>
+</head>
+<body class="nav-md">
+<div class="container body">
+    <div class="main_container">
+        <content th:replace="fragments/menu-bar :: content"></content>
+        <input type="hidden" id="contextPath" th:value="@{/}">
+        <div class="top_nav">
+            <div class="nav_menu" style="background-color: #2e8b57">
+                <nav>
+                    <div class="nav toggle">
+                        <a id="menu_toggle"><i class="fa fa-bars"></i></a>
+                    </div>
+                    <div class="nav toggle" style="width: auto;padding-top: 10px">
+                        <b id="titlePage" style="font-size: x-large; color: white">Thêm mới tài khoản quét</b>
+                    </div>
+                    <ul class="nav navbar-nav navbar-right">
+                        <content th:replace="fragments/top-nav :: li_user"></content>
+<!--                        <li>-->
+<!--                            <a th:href="@{/fb_account/fb_account_list.html}" class="btn btn-action-top-nav"><i class="fa fa-refresh"></i>&nbsp;Refresh</a>-->
+<!--                        </li>-->
+<!--                        <li>-->
+<!--                            <a th:href="@{/fb_account/fb_account_add.html}" class="btn btn-action-top-nav"><i class="fa fa-plus"></i>&nbsp;Thêm Mới</a>-->
+<!--                        </li>-->
+                    </ul>
+                </nav>
+            </div>
+        </div>
+        <div class="right_col" role="main" style="min-height: 100vh">
+            <div class="row breadcrumb-wrapper">
+                <div class="col-md-12 col-sm-12 col-xs-12 breadcrumb-wrapper">
+                    <ol class="breadcrumb breadcrumb-custom" style="background-color: #d7e2e4">
+                        <li class="breadcrumb-item active">Quản lý</li>
+                        <li class="breadcrumb-item">
+                            <a th:href="@{/fb_account/fb_account_list.html}" data-toggle="tooltip" title="Trở Về Danh Sách">Danh sách tài khoản quét</a>
+                        </li>
+                        <li class="breadcrumb-item active">Thêm mới</li>
+                    </ol>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-12 col-sm-12 col-xs-12">
+                    <div class="x_panel">
+                        <div class="x_content">
+                            <form class="addForm" th:object="${fbAccountScan}" th:action="@{/fb_account/fb_account_add.html}"
+                                  method="POST" onsubmit="return checkAccExist()">
+                                <div class="alert alert-danger" id="errorMessage" style="text-align:left; color: white; font-weight: bold; font-size: 13px;"
+                                     th:each="err: ${#fields.errors('*')}" th:text="${err}"></div>
+                                <div class="col-lg-6 col-xs-12">
+<!--                                    <div class="form-group">-->
+<!--                                        <label style="display: inline-flex;">FB UserName Login</label>-->
+<!--                                        <div>-->
+<!--                                            <input class="form-control" type="text" id="fbUserName" name="fbUserName" required th:field="*{fbUserName}"/>-->
+<!--                                        </div>-->
+<!--                                    </div>-->
+                                    <div class="form-group">
+                                        <label style="display: inline-flex;">FB Account Id</label>
+                                        <div>
+                                            <input class="form-control" type="number" id="fbAccountId" name="fbAccountId" required th:field="*{fbAccountId}"/>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label style="display: inline-flex;">FB Password Login</label>
+                                        <div>
+                                            <input class="form-control" type="text" id="fbPassword" name="fbPassword" required th:field="*{fbPassword}"/>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label style="display: inline-flex;">2FA key</label>
+                                        <div>
+                                            <input class="form-control" type="text" id="key2FA" name="key2FA" th:field="*{key2FA}"/>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label style="display: inline-flex;">Cookies</label>
+                                        <div>
+                                            <input class="form-control" type="text" id="cookies" name="cookies" th:field="*{cookies}"/>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label style="display: inline-flex;">User Agent</label>
+                                        <div>
+                                            <input class="form-control" type="text" id="userAgent" name="userAgent" th:field="*{userAgent}"/>
+                                        </div>
+                                    </div>
+<!--                                    <button type="button" id="btnScanInfo" class="btn btn-round btn-basic-yotel" onclick="scanInfoAccount()">Tìm account</button>-->
+<!--                                    <div style="min-height: 30px">&nbsp;</div>-->
+<!--                                    <div class="form-group">-->
+<!--                                        <label style="display: inline-flex;">FB Account Name</label>-->
+<!--                                        <div>-->
+<!--                                            <input class="form-control" type="text" id="fbAccountName" name="fbAccountName" required th:field="*{fbAccountName}"/>-->
+<!--                                        </div>-->
+<!--                                    </div>-->
+                                    <div class="form-group">
+                                        <label>Loại tài khoản</label>
+                                        <div>
+                                            <select class="form-control selectpicker" th:field="*{type}">
+                                                <option value="1">Quét group public</option>
+                                                <option value="0">Quét group private</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Group config</label>
+                                        <div>
+                                            <select class="form-control selectpicker" th:field="*{group}">
+                                                <option value="1">1</option>
+                                                <option value="2">2</option>
+                                                <option value="3">3</option>
+                                                <option value="4">4</option>
+                                                <option value="5">5</option>
+                                                <option value="6">6</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label style="display: inline-flex;">Node Id</label>
+                                        <div>
+                                            <input class="form-control" type="text" id="nodeId" name="nodeId" th:field="*{nodeId}"/>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Trạng thái</label>
+                                        <div>
+                                            <select class="form-control selectpicker" id="form-field-status" th:field="*{status}">
+                                                <option value="1">Hoạt động</option>
+                                                <option value="0">Ngừng hoạt động</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12">
+                                    <div class="form-group pull-left">
+                                        <button type="submit" id="btnSubmit" class="btn btn-round btn-basic-yotel">Thêm mới</button>
+                                        <a th:href="@{/fb_account/fb_account_list.html}" class="btn btn-round btn-cancel-yotel">Hủy bỏ</a>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <content th:replace="fragments/footer :: content"></content>
+</div>
+<content th:replace="fragments/init :: script"></content>
+
+<script type="text/javascript">
+    var CONTEXT_PATH = $('#contextPath').val();
+    $(function () {
+        $('#datetimepicker1').datetimepicker({
+            defaultDate: new Date(),
+            format: 'DD/MM/YYYY HH:mm'
+        });
+    });
+</script>
+
+<script>
+    $(document).ready(function () {
+    })
+
+    function checkAccExist() {
+        var fbAccountId = $('#fbAccountId').val();
+        var ableCreate = false
+        $.ajax({
+            url: CONTEXT_PATH + "fb_account/check_acc_exist.api",
+            method: 'GET',
+            async: false,
+            headers: {
+                Accept : "application/json"
+            },
+            data: {
+                fbAccountId: fbAccountId,
+            },
+            success: function (response) {
+                console.log(response);
+
+                if (response == true) {
+                    /** Notify error */
+                    new PNotify({
+                        title: 'Error',
+                        text: 'Account đã tồi tại',
+                        type: 'error',
+                        styling: 'bootstrap3',
+                        animateSpeed: 'fast',
+                        delay: 5000
+                    });
+
+                    return false;
+                } else {
+                    console.log("account not exist");
+                    ableCreate = true;
+                }
+            }
+        })
+        console.log("return " + ableCreate);
+        return ableCreate;
+    }
+
+    function scanInfoAccount() {
+        var fbUserName = $('#fbUserName').val();
+        if (fbUserName == '') {
+            $('#fbUserName').attr("placeholder", "Nhập username");
+            return;
+        }
+
+        var fbPassword = $('#fbPassword').val();
+        if (fbPassword == '') {
+            $('#fbPassword').attr("placeholder", "Nhập password");
+            return;
+        }
+
+        new PNotify({
+            title: 'Đang xử lý',
+            text: 'Đang xử lý lấy thông tin. Hãy đợi và ngừng nhập một lát!',
+            type: 'info',
+            styling: 'bootstrap3',
+            animateSpeed: 'fast',
+            delay: 5000
+        });
+
+        $.ajax({
+            url: CONTEXT_PATH + "fb_group/scan_info_account.api",
+            method: 'GET',
+            headers: {
+                Accept : "application/json"
+            },
+            data: {
+                userame: fbUserName,
+                password: fbPassword,
+            },
+            success: function (response) {
+                console.log(response);
+
+                /** Fill data */
+                    var fbAccountScan = response.data;
+                    $('#fbAccountId').val(fbAccountScan.fbAccountId);
+                    $('#fbAccountName').val(fbAccountScan.fbAccountName);
+
+                /** Notify success */
+                    new PNotify({
+                        title: 'Success',
+                        text: 'Đã lấy thông tin account',
+                        type: 'success',
+                        styling: 'bootstrap3',
+                        animateSpeed: 'fast',
+                        delay: 5000
+                    });
+            }
+        })
+    }
+</script>
+
+<script>
+    $("#errorMessage").hide().fadeIn(0).delay(3000).fadeOut(500);
+</script>
+</body>
+
+</html>

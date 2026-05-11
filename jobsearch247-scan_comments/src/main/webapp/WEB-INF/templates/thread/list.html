@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <content th:replace="fragments/init :: head"></content>
+    <title>Thread</title>
+</head>
+<body class="nav-md">
+<div class="container body">
+    <div class="main_container">
+        <input type="hidden" id="contextPath" th:value="@{/}">
+        <content th:replace="fragments/menu-bar :: content"></content>
+        <content th:replace="fragments/top-nav :: content"></content>
+        <p id="thisTitlePage" style="display: none">Danh sách tiến trình</p>
+        <div id="thisTopNavAction" style="display: none">
+            <span class="headActionBtnGroup"></span>
+        </div>
+        <div class="right_col" role="main" style="min-height: 100vh">
+            <div class="title-page-custom">
+                Chế độ <span th:text=" ${haMode}" style="color: red;"> MASTER</span>
+            </div>
+
+            <div class="row">
+                <div class="col-md-12 col-sm-12 col-xs-12">
+                    <div class="x_panel">
+                        <div class="x_content">
+                            <form role="form" th:object=${threadSearch} th:action="@{/thread/list.html}" method="POST">
+                                <div class="row">
+                                    <div class="col-sm-4">
+                                        <label>Tiến trình</label>
+                                        <div>
+                                            <input class="form-control" name="displayName" placeholder="Id or Name" th:value="*{displayName}"/>
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-2">
+                                        <label>&nbsp;</label>
+                                        <div>
+                                            <button type="submit" id="btnSearch" class="btn btn-submit ripple ripple-js">
+                                                <i class="fa fa-search"></i>
+                                                Lọc hiển thị
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </form>
+                            <div class="panel-table-wrapper custom-scroll" style="overflow-x:auto;">
+                                <table id="table-list-thread" class="table table-responsive table-striped table-bordered table-hover dataTable">
+                                    <thead>
+                                    <tr>
+                                        <th>Stt</th>
+                                        <th>Thread ID/Name</th>
+                                        <th>State</th>
+                                        <th>Info</th>
+                                        <th>Action</th>
+                                    </tr>
+                                    </thead>
+                                    <tbody>
+                                    <tr th:each="oneThread, iterStat : ${threads}">
+                                        <td data-title="Stt">
+                                            <a href="#" th:href="@{/thread/list.html}" th:text="${iterStat.count}">1</a>
+                                        </td>
+                                        <td data-title="Thread ID/Name">
+                                            <h4 th:text="${oneThread.id}">ID</h4>
+                                            <p th:text="${oneThread.name}">Name</p>
+                                        </td>
+                                        <td data-title="State" th:id="'tdState'+${oneThread.id}">
+                                            <span class="btn btn-success" th:if="${oneThread.status} == true" th:text="Running">Running</span>
+                                            <span class="btn btn-warning" th:if="${oneThread.status} == false" th:text="Stopped">Stopped</span>
+                                        </td>
+                                        <td data-title="Info" th:switch="${#strings.toString(oneThread.state)}">
+                                            <span th:case="0" class="btn btn-info">Normal</span>
+                                            <span th:case="1" class="btn btn-info">Info</span>
+                                            <span th:case="2" class="btn btn-warning">Warn</span>
+                                            <span th:case="3" class="btn btn-danger">Error</span>
+                                            <span th:case="4" class="btn btn-success">Idle</span>
+                                        </td>
+
+                                        <td data-title="Action" th:id="'tdAction' + ${oneThread.id}">
+                                            <a type="button" class="btn btn-danger" th:if="${oneThread.status} == true" href="#" th:id="'btn' + ${oneThread.id}"
+                                               th:onclick="'stopThread(\''+${oneThread.id}+'\')'"><i class="fa fa-power-off"></i> Stop</a>
+                                            <a type="button" class="btn btn-primary" th:if="${oneThread.status} == false" href="#" th:id="'btn' + ${oneThread.id}"
+                                               th:onclick="'startThread(\''+${oneThread.id}+'\')'"><i class="fa fa-power-off"></i> Start</a>
+                                        </td>
+                                    </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <content th:replace="fragments/footer :: content"></content>
+</div>
+<content th:replace="fragments/init :: script"></content>
+<script>
+    $('#titlePage').text($('#thisTitlePage').text());
+    var new_element = document.createElement('div');
+    new_element.innerHTML = $('#thisTopNavAction').html();
+    $('#topNavAction').replaceWith(new_element);
+    $('[class="headActionBtnGroup"]').parent().addClass("display-inline");
+</script>
+<script>
+    var pageName = "Danh sách tiến trình";
+
+    function updateStatus() {
+        $('#btnRefresh')[0].click();
+    }
+
+    setInterval(updateStatus, 60000);
+    //
+    $("#switch-state").bootstrapSwitch();
+
+    var CONTEXT_PATH = $('#contextPath').val();
+    var listThreadIdPending = [];
+
+    function stopThread(threadId) {
+        var activityName = "Stop Thread", activityDetals = "Thread Id: " + threadId;
+        logActivity(activityName, activityDetals, "Danh sách tiến trình");
+
+        if (listThreadIdPending.includes(threadId)) return;
+        listThreadIdPending.push(threadId);
+        $('#btn'+threadId).attr("disabled", "disabled");
+
+        setTimeout(function(){
+            $.ajax({
+                url: CONTEXT_PATH + "param/stop_thread",
+                method: 'GET',
+                data: {
+                    id: threadId
+                },
+                success: function (response) {
+                    console.log('stop thread ' + response);
+                    var tdActionElement = $('#tdAction'+threadId);
+                    var newActionHtml = '<a type="button" class="btn btn-primary" href="#" id="btn'+threadId+'"' +
+                        'onclick="startThread(\'' + threadId + '\')"><i class="fa fa-power-off"></i> Start</a>'
+                    tdActionElement.html(newActionHtml);
+
+                    var tdStateElement = $('#tdState'+threadId);
+                    var newStateHtml = '<span class="btn btn-warning">Stopped</span>'
+                    tdStateElement.html(newStateHtml);
+
+                    for (var i=0; i<listThreadIdPending.length; i++) {
+                        if (listThreadIdPending[i] == threadId) {
+                            listThreadIdPending.splice(i, 1);
+                            break;
+                        }
+                    }
+                }
+            });
+        }, 500);
+    }
+
+    function startThread(threadId) {
+        var activityName = "Start Thread", activityDetals = "Thread Id: " + threadId;
+        logActivity(activityName, activityDetals, "Danh sách tiến trình");
+
+        if (listThreadIdPending.includes(threadId)) return;
+        listThreadIdPending.push(threadId);
+        $('#btn'+threadId).attr("disabled", "disabled");
+
+        setTimeout(function(){
+            $.ajax({
+                url: CONTEXT_PATH + "param/start_thread",
+                method: 'GET',
+                data: {
+                    id: threadId
+                },
+                success: function (response) {
+                    console.log('stop thread ' + response);
+                    var tdActionElement = $('#tdAction'+threadId);
+                    var newActionHtml = '<a type="button" class="btn btn-danger" href="#" id="btn'+threadId+'"' +
+                        'onclick="stopThread(\'' + threadId + '\')"><i class="fa fa-power-off"></i> Stop</a>'
+                    tdActionElement.html(newActionHtml);
+
+                    var tdStateElement = $('#tdState'+threadId);
+                    var newStateHtml = '<span class="btn btn-success">Running</span>'
+                    tdStateElement.html(newStateHtml);
+
+                    for (var i=0; i<listThreadIdPending.length; i++) {
+                        if (listThreadIdPending[i] == threadId) {
+                            listThreadIdPending.splice(i, 1);
+                            break;
+                        }
+                    }
+                }
+            });
+        }, 500);
+
+    }
+</script>
+
+</body>
+
+</html>

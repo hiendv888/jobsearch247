@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+    <title>Cấu hình group quét</title>
+    <content th:replace="fragments/init :: head"></content>
+</head>
+<body class="nav-md">
+<div class="container body">
+    <div class="main_container">
+        <content th:replace="fragments/menu-bar :: content"></content>
+        <input type="hidden" id="contextPath" th:value="@{/}">
+        <div class="top_nav">
+            <div class="nav_menu" style="background-color: seagreen">
+                <nav>
+                    <div class="nav toggle">
+                        <a id="menu_toggle"><i class="fa fa-bars"></i></a>
+                    </div>
+                    <div class="nav toggle" style="width: auto;padding-top: 10px">
+                        <b id="titlePage" style="font-size: x-large; color: white">Cấu hình group quét</b>
+                    </div>
+                    <ul class="nav navbar-nav navbar-right">
+                        <content th:replace="fragments/top-nav :: li_user"></content>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+        <div class="right_col" role="main" style="min-height: 100vh">
+            <div class="row">
+                <div class="col-md-6 col-sm-6 ">
+                    <div class="x_panel">
+                        <div class="x_title">
+                            <h2>Group 1 </h2>
+                            <div class="clearfix"></div>
+                        </div>
+                        <div class="x_content">
+                            <br />
+                            <form id="form_group_1" th:action="@{/sys_param/config_group_san.html}" method="post"
+                                  data-parsley-validate class="form-horizontal form-label-left">
+                                <input hidden name="group" value="1"/>
+                                <div class="item form-group">
+                                    <label class="col-form-label col-md-6 col-sm-3 label-align" for="limit_request_one_hour">Limit Requests/Hour</label>
+                                    <div class="col-md-4 col-sm-3">
+                                        <input type="number" name="limit_request_one_hour" required="required" th:value="${cfgGr1.limit_request_one_hour}" class="form-control">
+                                    </div>
+                                </div>
+                                <div class="item form-group">
+                                    <label class="col-form-label col-md-6 col-sm-3 label-align">Số giây giãn cách các request 1 account</label>
+                                    <div class="col-md-4 col-sm-3">
+                                        <input type="number" name="min_seconds_between_requests" required="required" th:value="${cfgGr1.min_seconds_between_requests}" class="form-control">
+                                    </div>
+                                </div>
+                                <div class="item form-group">
+                                    <label class="col-form-label col-md-6 col-sm-3 label-align">Time millis each sleep to next request</label>
+                                    <div class="col-md-4 col-sm-3">
+                                        <input type="number" name="millis_interval_sleeps_to_next_request" required="required" th:value="${cfgGr1.millis_interval_sleeps_to_next_request}" class="form-control">
+                                    </div>
+                                </div>
+                                <div class="ln_solid"></div>
+                                <div class="item form-group">
+                                    <div class="col-md-6 col-sm-6 offset-md-3">
+                                        <button type="submit" class="btn btn-round btn-basic-yotel">Cập nhật</button>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-sm-6 ">
+                    <div class="x_panel">
+                        <div class="x_title">
+                            <h2>Group 2 </h2>
+                            <div class="clearfix"></div>
+                        </div>
+                        <div class="x_content">
+                            <br />
+                            <form id="form_group_2" th:action="@{/sys_param/config_group_san.html}" method="post"
+                                  data-parsley-validate class="form-horizontal form-label-left">
+                                <input hidden name="group" value="2"/>
+                                <div class="item form-group">
+                                    <label class="col-form-label col-md-6 col-sm-3 label-align" for="limit_request_one_hour">Limit Requests/Hour</label>
+                                    <div class="col-md-4 col-sm-3">
+                                        <input type="number" name="limit_request_one_hour" required="required" th:value="${cfgGr2.limit_request_one_hour}" class="form-control ">
+                                    </div>
+                                </div>
+                                <div class="item form-group">
+                                    <label class="col-form-label col-md-6 col-sm-3 label-align">Số giây giãn cách các request 1 account</label>
+                                    <div class="col-md-4 col-sm-3">
+                                        <input type="number" name="min_seconds_between_requests" required="required" th:value="${cfgGr2.min_seconds_between_requests}" class="form-control">
+                                    </div>
+                                </div>
+                                <div class="item form-group">
+                                    <label class="col-form-label col-md-6 col-sm-3 label-align">Time millis each sleep to next request</label>
+                                    <div class="col-md-4 col-sm-3">
+                                        <input type="number" name="millis_interval_sleeps_to_next_request" required="required" th:value="${cfgGr2.millis_interval_sleeps_to_next_request}" class="form-control">
+                                    </div>
+                                </div>
+                                <div class="ln_solid"></div>
+                                <div class="item form-group">
+                                    <div class="col-md-6 col-sm-6 offset-md-3">
+                                        <button type="submit" class="btn btn-round btn-basic-yotel">Cập nhật</button>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-sm-6 ">
+                    <div class="x_panel">
+                        <div class="x_title">
+                            <h2>Group 3 </h2>
+                            <div class="clearfix"></div>
+                        </div>
+                        <div class="x_content">
+                            <br />
+                            <form id="form_group_3" th:action="@{/sys_param/config_group_san.html}" method="post"
+                                  data-parsley-validate class="form-horizontal form-label-left">
+                                <input hidden name="group" value="3"/>
+                                <div class="item form-group">
+                                    <label class="col-form-label col-md-6 col-sm-3 label-align" for="limit_request_one_hour">Limit Requests/Hour</label>
+                                    <div class="col-md-4 col-sm-3">
+                                        <input type="number" name="limit_request_one_hour" required="required" th:value="${cfgGr3.limit_request_one_hour}" class="form-control ">
+                                    </div>
+                                </div>
+                                <div class="item form-group">
+                                    <label class="col-form-label col-md-6 col-sm-3 label-align">Số giây giãn cách các request 1 account</label>
+                                    <div class="col-md-4 col-sm-3">
+                                        <input type="number" name="min_seconds_between_requests" required="required" th:value="${cfgGr3.min_seconds_between_requests}" class="form-control">
+                                    </div>
+                                </div>
+                                <div class="item form-group">
+                                    <label class="col-form-label col-md-6 col-sm-3 label-align">Time millis each sleep to next request</label>
+                                    <div class="col-md-4 col-sm-3">
+                                        <input type="number" name="millis_interval_sleeps_to_next_request" required="required" th:value="${cfgGr3.millis_interval_sleeps_to_next_request}" class="form-control">
+                                    </div>
+                                </div>
+                                <div class="ln_solid"></div>
+                                <div class="item form-group">
+                                    <div class="col-md-6 col-sm-6 offset-md-3">
+                                        <button type="submit" class="btn btn-round btn-basic-yotel">Cập nhật</button>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-sm-6 ">
+                    <div class="x_panel">
+                        <div class="x_title">
+                            <h2>Group 4 </h2>
+                            <div class="clearfix"></div>
+                        </div>
+                        <div class="x_content">
+                            <br />
+                            <form id="form_group_4" th:action="@{/sys_param/config_group_san.html}" method="post"
+                                  data-parsley-validate class="form-horizontal form-label-left">
+                                <input hidden name="group" value="4"/>
+                                <div class="item form-group">
+                                    <label class="col-form-label col-md-6 col-sm-3 label-align" for="limit_request_one_hour">Limit Requests/Hour</label>
+                                    <div class="col-md-4 col-sm-3">
+                                        <input type="number" name="limit_request_one_hour" required="required" th:value="${cfgGr4.limit_request_one_hour}" class="form-control ">
+                                    </div>
+                                </div>
+                                <div class="item form-group">
+                                    <label class="col-form-label col-md-6 col-sm-3 label-align">Số giây giãn cách các request 1 account</label>
+                                    <div class="col-md-4 col-sm-3">
+                                        <input type="number" name="min_seconds_between_requests" required="required" th:value="${cfgGr4.min_seconds_between_requests}" class="form-control">
+                                    </div>
+                                </div>
+                                <div class="item form-group">
+                                    <label class="col-form-label col-md-6 col-sm-3 label-align">Time millis each sleep to next request</label>
+                                    <div class="col-md-4 col-sm-3">
+                                        <input type="number" name="millis_interval_sleeps_to_next_request" required="required" th:value="${cfgGr4.millis_interval_sleeps_to_next_request}" class="form-control">
+                                    </div>
+                                </div>
+                                <div class="ln_solid"></div>
+                                <div class="item form-group">
+                                    <div class="col-md-6 col-sm-6 offset-md-3">
+                                        <button type="submit" class="btn btn-round btn-basic-yotel">Cập nhật</button>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-sm-6 ">
+                    <div class="x_panel">
+                        <div class="x_title">
+                            <h2>Group 5 </h2>
+                            <div class="clearfix"></div>
+                        </div>
+                        <div class="x_content">
+                            <br />
+                            <form id="form_group_5" th:action="@{/sys_param/config_group_san.html}" method="post"
+                                  data-parsley-validate class="form-horizontal form-label-left">
+                                <input hidden name="group" value="5"/>
+                                <div class="item form-group">
+                                    <label class="col-form-label col-md-6 col-sm-3 label-align" for="limit_request_one_hour">Limit Requests/Hour</label>
+                                    <div class="col-md-4 col-sm-3">
+                                        <input type="number" id="limit_request_one_hour" name="limit_request_one_hour" required="required" th:value="${cfgGr5.limit_request_one_hour}" class="form-control ">
+                                    </div>
+                                </div>
+                                <div class="item form-group">
+                                    <label class="col-form-label col-md-6 col-sm-3 label-align">Số giây giãn cách các request 1 account</label>
+                                    <div class="col-md-4 col-sm-3">
+                                        <input type="number" name="min_seconds_between_requests" required="required" th:value="${cfgGr5.min_seconds_between_requests}" class="form-control">
+                                    </div>
+                                </div>
+                                <div class="item form-group">
+                                    <label class="col-form-label col-md-6 col-sm-3 label-align">Time millis each sleep to next request</label>
+                                    <div class="col-md-4 col-sm-3">
+                                        <input type="number" name="millis_interval_sleeps_to_next_request" required="required" th:value="${cfgGr5.millis_interval_sleeps_to_next_request}" class="form-control">
+                                    </div>
+                                </div>
+                                <div class="ln_solid"></div>
+                                <div class="item form-group">
+                                    <div class="col-md-6 col-sm-6 offset-md-3">
+                                        <button type="submit" class="btn btn-round btn-basic-yotel">Cập nhật</button>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-sm-6 ">
+                    <div class="x_panel">
+                        <div class="x_title">
+                            <h2>Group 6 </h2>
+                            <div class="clearfix"></div>
+                        </div>
+                        <div class="x_content">
+                            <br />
+                            <form id="form_group_6" th:action="@{/sys_param/config_group_san.html}" method="post"
+                                  data-parsley-validate class="form-horizontal form-label-left">
+                                <input hidden name="group" value="6"/>
+                                <div class="item form-group">
+                                    <label class="col-form-label col-md-6 col-sm-3 label-align" for="limit_request_one_hour">Limit Requests/Hour</label>
+                                    <div class="col-md-4 col-sm-3">
+                                        <input type="number" name="limit_request_one_hour" required="required" th:value="${cfgGr6.limit_request_one_hour}" class="form-control ">
+                                    </div>
+                                </div>
+                                <div class="item form-group">
+                                    <label class="col-form-label col-md-6 col-sm-3 label-align">Số giây giãn cách các request 1 account</label>
+                                    <div class="col-md-4 col-sm-3">
+                                        <input type="number" name="min_seconds_between_requests" required="required" th:value="${cfgGr6.min_seconds_between_requests}" class="form-control">
+                                    </div>
+                                </div>
+                                <div class="item form-group">
+                                    <label class="col-form-label col-md-6 col-sm-3 label-align">Time millis each sleep to next request</label>
+                                    <div class="col-md-4 col-sm-3">
+                                        <input type="number" name="millis_interval_sleeps_to_next_request" required="required" th:value="${cfgGr6.millis_interval_sleeps_to_next_request}" class="form-control">
+                                    </div>
+                                </div>
+                                <div class="ln_solid"></div>
+                                <div class="item form-group">
+                                    <div class="col-md-6 col-sm-6 offset-md-3">
+                                        <button type="submit" class="btn btn-round btn-basic-yotel">Cập nhật</button>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <content th:replace="fragments/footer :: content"></content>
+</div>
+<content th:replace="fragments/init :: script"></content>
+
+<!-- FastClick -->
+<script th:src="@{/resources/gentelella-master/vendors/fastclick/lib/fastclick.js}"></script>
+<!-- jQuery Tags Input -->
+<script th:src="@{/resources/gentelella-master/vendors/jquery.tagsinput/src/jquery.tagsinput.js}"></script>
+
+<script type="text/javascript">
+    var CONTEXT_PATH = $('#contextPath').val();
+
+</script>
+
+<script>
+    $(document).ready(function () {
+    })
+
+</script>
+
+</body>
+
+</html>

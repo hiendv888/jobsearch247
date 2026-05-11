@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+    <title>Cập nhật gói cước </title>
+    <content th:replace="fragments/init :: head"></content>
+    <link href = "https://code.jquery.com/ui/1.10.4/themes/ui-lightness/jquery-ui.css"
+          rel = "stylesheet">
+    <script src = "https://code.jquery.com/jquery-1.10.2.js"></script>
+    <script src = "https://code.jquery.com/ui/1.10.4/jquery-ui.js"></script>
+    <style>
+        #errorMessage {
+            padding: 8px;
+            background-color: #ff816b;
+        }
+
+        .role-content {
+            border-radius: 7px;
+            padding: 11px 12px;
+            border: 1px solid #d4d4d4;
+        }
+
+        .role-content .label-role:last-child {
+            margin-bottom: 0;
+        }
+
+        .label-role span {
+            font-size: .8em !important;
+            letter-spacing: .1em;
+            cursor: pointer;
+            background: var(--main-color);
+            padding: 2px 5px;
+            color: #fff;
+            line-height: 1;
+            font-weight: 700;
+        }
+
+        .label-role input {
+            margin-top: 0;
+        }
+
+        .label-role {
+            display: flex;
+            align-items: center;
+        }
+
+        .label-role input {
+            margin-right: 7px;
+        }
+
+        @media (max-width: 767px) {
+            .label-role {
+                margin-bottom: 7px;
+            }
+
+            .label-role input {
+                height: unset !important;
+            }
+
+            .label-role span {
+                font-size: .85em !important;
+            }
+        }
+        .tagsinput {
+            border-radius: 10px;
+        }
+
+        .tag::after {
+            display: none;
+        }
+
+    </style>
+</head>
+<body class="nav-md">
+<input hidden id="application-context" th:value="@{/}">
+
+<div class="container body">
+    <div class="main_container">
+        <content th:replace="fragments/menu-bar :: content"></content>
+        <div class="top_nav">
+            <div class="nav_menu" style="background-color: seagreen">
+                <nav>
+                    <div class="nav toggle">
+                        <a id="menu_toggle"><i class="fa fa-bars"></i></a>
+                    </div>
+                    <div class="nav toggle" style="width: auto;padding-top: 10px">
+                        <b id="titlePage" style="font-size: x-large; color: white">Cập nhật gói cước</b>
+                    </div>
+                    <ul class="nav navbar-nav navbar-right">
+                        <content th:replace="fragments/top-nav :: li_user"></content>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+        <div class="right_col" role="main" style="min-height: 100vh">
+            <div class="row breadcrumb-wrapper">
+                <div class="col-md-12 col-sm-12 col-xs-12 breadcrumb-wrapper">
+                    <ol class="breadcrumb breadcrumb-custom" style="background-color: #d7e2e4">
+                        <li class="breadcrumb-item active">Quản lý</li>
+                        <li class="breadcrumb-item">
+                            <a th:href="@{/service-package/list}" data-toggle="tooltip" title="Trở Về Danh Sách"> Danh sách gói cước </a>
+                        </li>
+                        <li class="breadcrumb-item active">Cập nhật</li>
+                    </ol>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-12 col-sm-12 col-xs-12">
+                    <div class="x_panel">
+                        <div class="x_content">
+
+                            <form class="updateForm" th:object="${items}" th:action="@{/service-package/update}"
+                                  method="post">
+                                <div class="alert alert-danger" id="errorMessage"
+                                     style="text-align:left; color: white; font-weight: bold; font-size: 13px;"
+                                     th:each="err: ${#fields.errors('*')}" th:text="${err}"></div>
+                                <div class="col-lg-6 col-xs-12">
+                                    <input hidden th:field="*{id}" />
+                                    <input hidden th:field="*{locationId}">
+                                    <input hidden th:field="*{status}">
+                                    <div class="form-group">
+                                        <label style="display: inline-flex;"> Khu vực </label>
+                                        <div>
+                                            <input class="form-control" type="text" readonly th:field="*{locationName}">
+                                        </div>
+                                    </div>
+                                    <div th:each="SP, iterStat : *{servicePackageItems}" class="form-group">
+                                        <label style="display: inline-flex;" th:text="${SP.duration} + ' ' + ${SP.unit}  + ' (VNĐ)'"></label>
+                                        <input hidden th:value="${SP.duration}" th:name="'servicePackageItems[' + ${iterStat.count - 1} +'].duration' " />
+                                        <input hidden th:value="${SP.code}" th:name="'servicePackageItems[' + ${iterStat.count - 1} +'].code' " />
+                                        <div>
+                                            <input class="form-control" type="number" th:name="'servicePackageItems[' + ${iterStat.count - 1} +'].price'" required th:value="${SP.price}"/>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12">
+                                    <div class="form-group pull-left">
+                                        <button type="submit" id="btnSubmit" class="btn btn-round btn-basic-yotel">Cập
+                                            nhật
+                                        </button>
+                                        <a href="#" onclick=" window.history.go(-1);" class="btn btn-round btn-cancel-yotel">Hủy bỏ</a>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <content th:replace="fragments/footer :: content"></content>
+</div>
+<content th:replace="fragments/init :: script"></content>
+
+<!-- FastClick -->
+<script th:src="@{/resources/gentelella-master/vendors/fastclick/lib/fastclick.js}"></script>
+<!-- jQuery Tags Input -->
+<script th:src="@{/resources/gentelella-master/vendors/jquery.tagsinput/src/jquery.tagsinput.js}"></script>
+
+
+<script>
+    $(document).ready(function () {
+        $('.updateForm').bootstrapValidator({
+            feedbackIcons: {
+                valid: 'glyphicon glyphicon-ok',
+                invalid: 'glyphicon glyphicon-remove',
+                validating: 'glyphicon glyphicon-refresh'
+            },
+            fields: {
+                price: {
+                    validators: {
+                        notEmpty: {
+                            message: 'Giá tiền gói cước không được bỏ trống'
+                        },
+                        stringLength: {
+                            min: 0,
+                            max: 8,
+                            message: 'Giá tiền lớn hơn 8 chữ số'
+                        }
+                    }
+                }
+            }
+        })
+    })
+</script>
+<script>
+    $("#errorMessage").hide().fadeIn(0).delay(3000).fadeOut(500);
+</script>
+</body>
+
+</html>

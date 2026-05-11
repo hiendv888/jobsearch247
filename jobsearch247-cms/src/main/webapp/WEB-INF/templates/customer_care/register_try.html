@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+    <title>Chi tiết yêu cầu đăng ký</title>
+    <content th:replace="fragments/init :: head"></content>
+    <link href="https://code.jquery.com/ui/1.10.4/themes/ui-lightness/jquery-ui.css"
+          rel="stylesheet">
+    <script src="https://code.jquery.com/jquery-1.10.2.js"></script>
+    <script src="https://code.jquery.com/ui/1.10.4/jquery-ui.js"></script>
+    <style>
+        #errorMessage {
+            padding: 8px;
+            background-color: #ff816b;
+        }
+
+        .service-package-item {
+            display: flex;
+            align-items: center;
+            line-height: 1.5;
+            margin-top: 8px;
+        }
+
+        .user-name-input {
+            max-width: 400px;
+        }
+
+        .label-title {
+            margin-left: 10px;
+            margin-bottom: 0;
+            cursor: pointer;
+            font-weight: 400;
+            text-transform: uppercase;
+            user-select: none;
+        }
+
+        .item-wrapper {
+            border: 1px solid var(--main-color);
+            border-radius: 5px;
+            padding: 0 12px 10px 12px;
+        }
+        .result-success {
+            color: #13bb1d;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body class="nav-md">
+<input hidden id="application-context" th:value="@{/}">
+
+<div class="container body">
+    <div class="main_container">
+        <content th:replace="fragments/menu-bar :: content"></content>
+        <div class="top_nav">
+            <div class="nav_menu" style="background-color: seagreen">
+                <nav>
+                    <div class="nav toggle">
+                        <a id="menu_toggle"><i class="fa fa-bars"></i></a>
+                    </div>
+                    <div class="nav toggle" style="width: auto;padding-top: 10px">
+                        <b id="titlePage" style="font-size: x-large; color: white">Chi tiết yêu cầu đăng ký</b>
+                    </div>
+                    <ul class="nav navbar-nav navbar-right">
+                        <content th:replace="fragments/top-nav :: li_user"></content>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+        <div class="right_col" role="main" style="min-height: 100vh">
+            <div class="row breadcrumb-wrapper">
+                <div class="col-md-12 col-sm-12 col-xs-12 breadcrumb-wrapper">
+                    <ol class="breadcrumb breadcrumb-custom" style="background-color: #d7e2e4">
+                        <li class="breadcrumb-item active">Quản lý</li>
+                        <li class="breadcrumb-item">
+                            <a th:href="@{/customer-care/request-register}" data-toggle="tooltip"
+                               title="Trở Về Danh Sách"> CSKH </a>
+                        </li>
+                        <li class="breadcrumb-item active">Đăng ký dùng thử</li>
+                    </ol>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-12 col-sm-12 col-xs-12">
+                    <div class="x_panel">
+                        <div class="x_content">
+                            <div class="col-md-12 col-sm-12 col-xs-12">
+                                <div class="x_panel">
+                                    <div class="x_content">
+                                        <div class="col-lg-12 col-xs-12">
+                                            <div class="form-group">
+                                                <label style="display: inline-flex;">Số ĐT khách hàng</label>
+                                                <div>
+                                                    <input id="username" type="tel" class="form-control user-name-input"
+                                                           minlength="10" maxlength="10" required
+                                                    />
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-3 col-xs-12">
+                                            <div class="form-group">
+                                                <label style="display: inline-flex;">Gói dịch vụ</label>
+                                                <div class="item-wrapper">
+                                                    <div th:each="servicePackage : ${servicePackages}"
+                                                         class="service-package-item">
+                                                        <input type="radio" name="service-package"
+                                                               th:id="'servicePackage_' + ${servicePackage.id}"
+                                                               th:value="${servicePackage.id}"/>
+                                                        <label class="label-title"
+                                                               th:for="'servicePackage_' + ${servicePackage.id}"
+                                                               th:text="${servicePackage.locationName}"></label>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-3 col-xs-12">
+                                            <div class="form-group">
+                                                <label style="display: inline-flex;">Thời lượng</label>
+                                                <div class="item-wrapper">
+                                                    <div th:each="durationType : ${durationTypes}"
+                                                         class="service-package-item">
+                                                        <input type="radio" name="duration-type"
+                                                               th:id="'duration-type_' + ${durationType.name}"
+                                                               th:value="${durationType.name}"
+                                                               th:checked="${durationType.isDefault() == true}"/>
+                                                        <label class="label-title"
+                                                               th:for="'duration-type_' + ${durationType.name}"
+                                                               th:text="${durationType.number + '&nbsp;' + durationType.unit}"></label>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="result-success col-xs-12" id="result-success"></div>
+                                        <div class="col-xs-12">
+                                            <div class="form-group pull-left">
+                                                <button type="button" id="btnSubmit" onclick="submit()"
+                                                        class="btn btn-round btn-basic-yotel">Đăng ký
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <content th:replace="fragments/footer :: content"></content>
+</div>
+<content th:replace="fragments/init :: script"></content>
+
+<!-- FastClick -->
+<script th:src="@{/resources/gentelella-master/vendors/fastclick/lib/fastclick.js}"></script>
+<!-- jQuery Tags Input -->
+<script th:src="@{/resources/gentelella-master/vendors/jquery.tagsinput/src/jquery.tagsinput.js}"></script>
+
+
+<script>
+    var applicationContext = $('#application-context').val();
+    var USER_NAME_SELECTOR = '#username';
+    var SERVICE_PACKAGE_SELECTOR = '[name="service-package"]:checked';
+    var DURATION_TYPE_SELECTOR = '[name="duration-type"]:checked';
+    var RESULT_SUCCESS_SELECTOR = '#result-success';
+
+    function validate() {
+        if($(USER_NAME_SELECTOR).val().length < 10) {
+            alert('Số điện thoại chưa nhập hoặc định dạng không đúng!');
+            return false;
+        }
+        if($(SERVICE_PACKAGE_SELECTOR).val() === undefined) {
+            alert('Xin chọn gói dịch vụ!');
+            return false;
+        }
+        return true;
+    }
+    function submit() {
+        if(!validate()) {
+            return;
+        }
+        $.ajax({
+            url: applicationContext + 'customer-care/try',
+            method: 'POST',
+            headers: {
+                'Content-type': 'application/json'
+            },
+            data: JSON.stringify({
+                phoneNumber : $(USER_NAME_SELECTOR).val(),
+                servicePackageId : $(SERVICE_PACKAGE_SELECTOR).val(),
+                servicePackageCode : $(DURATION_TYPE_SELECTOR).val(),
+            }),
+            success: function (response) {
+                console.log(response)
+                if(response == '0') {
+                    $(RESULT_SUCCESS_SELECTOR).val();
+                    alert('Lỗi module đăng ký, vui lòng liên hệ admin!');
+                } else if(response == '-1') {
+                    $(RESULT_SUCCESS_SELECTOR).val();
+                    alert('Lỗi hệ thống!');
+                } else {
+                    console.log('------')
+                    $(USER_NAME_SELECTOR).val('');
+                    $(RESULT_SUCCESS_SELECTOR).text(response);
+                }
+            }
+        });
+    }
+</script>
+
+
+</body>
+
+</html>

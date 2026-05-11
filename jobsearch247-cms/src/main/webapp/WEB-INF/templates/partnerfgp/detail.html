@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+    <title>Chi tiết phân chia công việc</title>
+    <content th:replace="fragments/init :: head"></content>
+</head>
+<style>
+    #email_errors {
+        padding: 11px;
+        margin-bottom: 0px;
+        margin-top: 15px;
+    }
+
+
+</style>
+<body class="nav-md">
+<input type="hidden" id="application-context" th:value="@{/}"/>
+<div class="container body">
+    <div class="main_container">
+        <content th:replace="fragments/menu-bar :: content"></content>
+        <div class="top_nav">
+            <div class="nav_menu" style="background-color: seagreen">
+                <nav>
+                    <div class="nav toggle">
+                        <a id="menu_toggle"><i class="fa fa-bars"></i></a>
+                    </div>
+                    <div class="nav toggle" style="width: auto;padding-top: 10px">
+                        <b id="titlePage" style="font-size: x-large; color: white">Chi tiết công việc</b>
+                    </div>
+                    <div class="nav navbar-nav navbar-right">
+                        <content th:replace="fragments/top-nav :: li_user"></content>
+                    </div>
+                </nav>
+            </div>
+        </div>
+        <div class="right_col" role="main" style="min-height: 100vh">
+            <div class="row">
+                <div class="col-md-12 col-sm-12 col-xs-12">
+                    <div class="x_panel">
+                        <div class="x_content">
+                            <form role="form" th:action="@{/ctv/{id}/search (id = ${par_id})}"
+                                  method="GET">
+                                <div class="row">
+                                    <div class="col-lg-3 col-sm-4 col-xs-12">
+                                        <label>Từ ngày - Đến ngày</label>
+                                        <div class="input-prepend input-group">
+                                            <span class="add-on input-group-addon"><i
+                                                    class="glyphicon glyphicon-calendar fa fa-calendar"></i></span>
+                                            <input type="text" name="from_date" id="from_date" hidden="true"
+                                                   th:value="${from_date}"/>
+                                            <input type="text" name="to_date" id="to_date" hidden="true" th:value="${to_date}"/>
+                                            <input type="text" style="width: 100%" name="date_range" id="reservationtime"
+                                                   class="form-control span4"
+                                                   value="08/01/2013 - 08/01/2013" th:value="${from_date} + ' - ' + ${to_date}"
+                                                   readonly="readonly"/>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-3 col-sm-4 col-xs-12">
+                                        <label>Mã số</label>
+                                        <div>
+                                            <input class="form-control" name="post_id" type="number" placeholder="Mã số" th:value="${post_id}" >
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-3 col-sm-4 col-xs-12">
+                                        <label>Trạng thái</label>
+                                        <select class="form-control selectpicker" name="status" th:value="${status}">
+                                            <option th:selected="${status == null}" value= ""> Tất cả</option>
+                                            <option th:selected="${status == 1}" value="1"> Hoàn thành</option>
+                                            <option th:selected="${status == 0}" value="0"> Chưa hoàn thành</option>
+                                            <option th:selected="${status == 2}" value="2"> Làm lỗi</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-lg-3 col-xs-4 col-sm-12">
+                                        <label>&nbsp;</label>
+                                        <div>
+                                            <button type="submit" id="btnSearch" class="btn btn-round btn-basic-yotel"><i
+                                                    class="fa fa-search"></i>
+                                                Tìm kiếm
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </form>
+                            <div class="panel-table-wrapper custom-scroll" style="overflow-x:auto;">
+                                <table class="table table-responsive table-striped table-bordered table-hover">
+                                    <thead>
+                                    <th>Stt</th>
+                                    <th>Cộng tác viên</th>
+                                    <th>Mã</th>
+                                    <th>Trạng thái</th>
+                                    <th>Hoàn thành đúng</th>
+                                    <th>Ngày tạo</th>
+                                    </thead>
+                                    <tbody th:if="${partnerFGPPage.content} != null">
+                                    <tr th:each="eachRow, iterStat : ${partnerFGPPage.content}">
+                                        <td th:text="${iterStat.count}"></td>
+                                        <td style="min-width: 150px;" th:text="${eachRow.partnerName}"></td>
+                                        <td>
+                                            <div th:if="${eachRow.type == 1}" >
+                                                <a th:href="@{'/fb-group-post/show/' + ${eachRow.fbGroupPostId}}" title="Bài đăng"
+                                                   th:text="${eachRow.fbPostId}" th:target="_blank"> </a>
+                                            </div>
+                                            <div th:if="${eachRow.type == 2}"  >
+                                                <a th:href="@{'/candidate-job/show/' + ${eachRow.candidateJobId}}" title="Comment"
+                                                   th:text="${eachRow.candidateJobId}" th:target="_blank"> </a>
+                                            </div>
+                                        </td>
+                                        <td >
+                                            <div th:if="${eachRow.status == 1}" > Hoàn thành</div>
+                                            <div th:if="${eachRow.status == 0}" > Chưa hoàn thành</div>
+                                            <div th:if="${eachRow.status == 2}" > Làm lỗi </div>
+                                        </td>
+                                        <td sec:authorize="hasAnyAuthority('ROLE_ADMIN','ROLE_PARTNER_ADMIN')" >
+                                            <div>
+                                                <span th:id="'statusId'+${eachRow.id}" th:if="${eachRow.status} == 1" title="làm Lỗi"
+                                                      th:onclick="'changeStatus(\''+ ${eachRow.id} +'\')'" th:status="${eachRow.status}">
+                                                    <input type="checkbox" class="js-switch" style="display: none" checked/>
+                                                </span>
+                                                <span th:id="'statusId'+${eachRow.id}" th:if="${eachRow.status} == 2"
+                                                      th:onclick="'changeStatus(\''+ ${eachRow.id} +'\')'" th:status="${eachRow.status}">
+                                                    <input type="checkbox" class="js-switch" />
+                                                </span>
+                                            </div>
+                                        </td>
+                                        <td th:text="${#dates.format(eachRow.createdDate, 'dd/MM/yyyy')}"></td>
+                                    </tr>
+                                    <tr th:if="${#lists.isEmpty(partnerFGPPage.content)}">
+                                        <td colspan="11" class="text-center thin-color"
+                                            style="font-size: .9em;">--- Danh sách trống ---
+                                        </td>
+                                    </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <content th:replace="fragments/panigator :: content(page = ${partnerFGPPage})"></content>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- row -->
+        </div>
+    </div>
+    <content th:replace="fragments/footer :: content"></content>
+</div>
+<!-- /#wrapper -->
+
+<content th:replace="fragments/init :: script"></content>
+<script>
+
+    $(document).ready(function () {
+        $('[data-toggle="tooltip"]').tooltip();
+    });
+    var applicationContext = $('#application-context').val();
+
+
+    function changeStatus(id) {
+        var currentStatus = $('#statusId'+ id).attr("status");
+        var statusChangeTo;
+        if (currentStatus == 1) {
+            statusChangeTo = 2;
+            $('#statusId'+ id).attr("status", "2");
+        } else if (currentStatus == 2) {
+            statusChangeTo = 1;
+            $('#statusId'+ id).attr("status", "1");
+        }
+
+        if (statusChangeTo == null) return ;
+
+        $.ajax({
+            url: applicationContext + "ctv/update",
+            type: 'GET',
+            headers: {
+                // Accept : "application/json"
+            },
+            data: {
+                status: statusChangeTo,
+                id:id
+            },
+            success: function (result) {
+                window.location.reload();
+            },
+        })
+    }
+
+</script>
+
+<script type="text/javascript">
+    $('#reservationtime').daterangepicker({
+        timePicker: false,
+        "showDropdowns": true,
+        format: 'DD/MM/YYYY'
+    }, function (start, end, label) {
+        $('#from_date').val(start.format('DD/MM/YYYY'));
+        $('#to_date').val(end.format('DD/MM/YYYY'));
+    });
+</script>
+
+
+</body>
+
+</html>

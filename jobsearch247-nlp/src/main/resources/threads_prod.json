@@ -1,0 +1,60 @@
+{
+  "threads": [
+    {
+      "id":"ProcessSentErrorLog-001",
+      "order":1,
+      "name":"sent error log to YOTEL APM server",
+      "className":"vn.yotel.thread.ProcessApmAgentSentLogs",
+      "autoStart":true,
+      "delayTime":60,
+      "params": {
+        "num-of-dispatcher":2,
+        "url":"http://apmapi.yotel.vn/yo-apm-server/apm/write_operation_log"
+      }
+    },
+    {
+      "id": "ProcessNlpPost-001",
+      "order": 2,
+      "name": "Process nlp content for post",
+      "className": "vn.yotel.jobsearch247.nlp.thread.ProcessNlpPost",
+      "autoStart": true,
+      "delayTime": 10,
+      "params": {
+      	"local-dir":"/home/jobsdb/job-search-247/data/",
+      	"regex": "[\\@[\\\"]\\\\[\\\\]\\\\\\|^{#%'*/<()>}:`;,!&.?$+-]+"
+      }
+    },
+    {
+      "id": "ProcessTraining-001",
+      "order": 3,
+      "name": "Process Training",
+      "className": "vn.yotel.jobsearch247.nlp.thread.ProcessTraining",
+      "autoStart": true,
+      "delayTime": 60,
+      "params": {
+			"local-dir":"/home/jobsdb/job-search-247/data/",
+			"prop":"/home/jobsdb/job-search-247/data/ner/properties/nlp.properties",
+			"local-style":"Directly",
+			"local-file-format":"",
+			"backup-dir":"/home/jobsdb/job-search-247/data_backup/",
+			"backup-style":"Daily",
+			"backup-file-format":"",
+			"temp-dir":"",
+			"wildcard":"*",
+			"recursive":false,
+			"location-name":"ProcessTraining-001"
+		}
+    },
+    {
+		"id":"HA-Process",
+		"order":9999,
+		"name":"Procress to handle High Availability",
+		"className":"vn.yotel.thread.ProcessHACheck",
+		"autoStart":true,
+		"delayTime":10,
+		"params": {
+			"vip-addr":"127.0.1.1"
+		}
+	}
+  ]
+}

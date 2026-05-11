@@ -1,0 +1,1 @@
+jobsearch247-nlp 2021/05/13:13:36:13.513 WARN [main] : SeqClassifierFlags.print[81]      There is no word shaper called 'none'; no word shape features will be used. 

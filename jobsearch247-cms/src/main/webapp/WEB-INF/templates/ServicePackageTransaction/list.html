@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+    <title>Lịch sử giao dịch</title>
+    <content th:replace="fragments/init :: head"></content>
+</head>
+<style>
+    #email_errors {
+        padding: 11px;
+        margin-bottom: 0px;
+        margin-top: 15px;
+    }
+    .autocomplete-items {
+        position: absolute;
+        border: 1px solid #d4d4d4;
+        border-bottom: none;
+        border-top: none;
+        z-index: 99;
+        /*position the autocomplete items to be the same width as the container:*/
+        top: 100%;
+        left: 0;
+        right: 0;
+    }
+
+    .autocomplete-items div {
+        padding: 10px;
+        cursor: pointer;
+        background-color: #fff;
+        border-bottom: 1px solid #d4d4d4;
+    }
+
+</style>
+<body class="nav-md">
+<input type="hidden" id="application-context" th:value="@{/}"/>
+<div class="container body">
+    <div class="main_container">
+        <content th:replace="fragments/menu-bar :: content"></content>
+        <div class="top_nav">
+            <div class="nav_menu" style="background-color: seagreen">
+                <nav>
+                    <div class="nav toggle">
+                        <a id="menu_toggle"><i class="fa fa-bars"></i></a>
+                    </div>
+                    <div class="nav toggle" style="width: auto;padding-top: 10px">
+                        <b id="titlePage" style="font-size: x-large; color: white">Danh sách giao dịch</b>
+                    </div>
+                    <div class="nav navbar-nav navbar-right">
+                        <content th:replace="fragments/top-nav :: li_user"></content>
+                    </div>
+                </nav>
+            </div>
+        </div>
+
+        <div class="right_col" role="main" style="min-height: 100vh">
+            <div class="row">
+                <div class="col-md-12 col-sm-12 col-xs-12">
+                    <div class="x_panel">
+                        <div class="x_content">
+                            <form role="form" th:action="@{/service-package-transaction/search}"
+                                  method="GET">
+                                <div class="row">
+                                    <div class="col-lg-3 col-sm-6 col-xs-12">
+                                        <label>Từ ngày - Đến ngày</label>
+                                        <div class="input-prepend input-group">
+                                            <span class="add-on input-group-addon"><i
+                                                    class="glyphicon glyphicon-calendar fa fa-calendar"></i></span>
+                                            <input type="text" name="from_date" id="from_date" hidden="true"
+                                                   th:value="${from_date}"/>
+                                            <input type="text" name="to_date" id="to_date" hidden="true" th:value="${to_date}"/>
+                                            <input type="text" style="width: 100%" name="date_range" id="reservationtime"
+                                                   class="form-control span4"
+                                                   value="08/01/2013 - 08/01/2013" th:value="${from_date} + ' - ' + ${to_date}"
+                                                   readonly="readonly"/>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-3 col-sm-6 col-xs-12">
+                                        <label>Số điện thoại</label>
+                                        <div>
+                                            <input class="form-control" name="phone_number" type="tel" placeholder="Số điện thoại" th:value="${phone_number}" >
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-3 col-sm-6 col-xs-12 autocomplete">
+                                        <label>Mã gói</label>
+                                        <input class="form-control autocomplete" name="code" id="code" type="text"
+                                               th:value="${code}" placeholder="Mã gói" autocomplete="off">
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="autocomplete col-lg-3 col-sm-6 col-xs-12">
+                                        <label>Địa điểm</label>
+                                        <input class="form-control autocomplete" id="location_name" type="text" th:value="${location_name}"
+                                               name="location_name" autocomplete="off" placeholder="Tên địa điểm">
+                                    </div>
+                                    <div class="col-lg-3 col-xs-6 col-sm-12">
+                                        <label>&nbsp;</label>
+                                        <div>
+                                            <button type="submit" id="btnSearch" class="btn btn-round btn-basic-yotel"><i
+                                                    class="fa fa-search"></i>
+                                                Tìm kiếm
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </form>
+                            <div class="panel-table-wrapper custom-scroll" style="overflow-x:auto;">
+                                <table class="table table-responsive table-striped table-bordered table-hover">
+                                    <thead>
+                                    <th>Stt</th>
+                                    <th>Số điện thoại</th>
+                                    <th>Khu vực</th>
+                                    <th>Mã gói</th>
+                                    <th>Giá tiền ( Đồng )</th>
+                                    <th>Ngày tạo</th>
+                                    </thead>
+                                    <tbody th:if="${sptPage.content} != null">
+                                    <tr th:each="eachRow, iterStat : ${sptPage.content}">
+                                        <td th:text="${iterStat.count}"></td>
+                                        <td th:text="${eachRow.phoneNumber}"></td>
+                                        <td th:text="${eachRow.locationName}"></td>
+                                        <td th:text="${eachRow.servicePackageCode}"></td>
+                                        <td th:text="${eachRow.servicePackageCost} "></td>
+                                        <td th:text="${#dates.format(eachRow.createdTime, 'dd/MM/yyyy')}"></td>
+                                    <tr th:if="${#lists.isEmpty(sptPage.content)}">
+                                        <td colspan="11" class="text-center thin-color"
+                                            style="font-size: .9em;">--- Danh sách trống ---
+                                        </td>
+                                    </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <content th:replace="fragments/panigator :: content(page = ${sptPage})"></content>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- row -->
+        </div>
+    </div>
+    <content th:replace="fragments/footer :: content"></content>
+</div>
+<!-- /#wrapper -->
+
+<content th:replace="fragments/init :: script"></content>
+<script>
+    $(document).ready(function () {
+        $('[data-toggle="tooltip"]').tooltip();
+    });
+
+    var applicationContext = $('#application-context').val();
+    var service_package_complete;
+    $.ajax({
+        url: applicationContext + "service-package/list-service-package",
+        type: 'GET',
+        headers: {
+            accept: 'application/json'
+        },
+        data: {},
+        success: function (result) {
+            service_package_complete =
+                autocomplete(document.getElementById("code"), result,
+                    function (selectedValue) {
+                        $('#code').val(selectedValue);
+                    });
+        },
+    }).always(function (ketqua) {
+    });
+
+    var location_autocomplete;
+    $.ajax({
+        url: applicationContext + "location-area/list-location-province",
+        type: 'GET',
+        headers: {
+            accept: 'application/json'
+        },
+        data: {},
+        success: function (result) {
+            location_autocomplete =
+                autocomplete(document.getElementById("location_name"), result,
+                    function (selectedValue) {
+                        $('#location_id').val(selectedValue);
+                    });
+        },
+    }).always(function (ketqua) {
+    });
+</script>
+
+<script type="text/javascript">
+
+    $('#reservationtime').daterangepicker({
+        timePicker: false,
+        "showDropdowns": true,
+        format: 'DD/MM/YYYY'
+    }, function (start, end, label) {
+        $('#from_date').val(start.format('DD/MM/YYYY'));
+        $('#to_date').val(end.format('DD/MM/YYYY'));
+    });
+</script>
+
+
+</body>
+
+</html>

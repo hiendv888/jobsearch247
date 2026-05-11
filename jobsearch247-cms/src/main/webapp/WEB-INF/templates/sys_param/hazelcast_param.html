@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+    <title>Hazelcast info</title>
+    <content th:replace="fragments/init :: head"></content>
+</head>
+<body class="nav-md">
+<div class="container body">
+    <div class="main_container">
+        <content th:replace="fragments/menu-bar :: content"></content>
+        <input type="hidden" id="contextPath" th:value="@{/}">
+        <div class="top_nav">
+            <div class="nav_menu" style="background-color: seagreen">
+                <nav>
+                    <div class="nav toggle">
+                        <a id="menu_toggle"><i class="fa fa-bars"></i></a>
+                    </div>
+                    <div class="nav toggle" style="width: auto;padding-top: 10px">
+                        <b id="titlePage" style="font-size: x-large; color: white">Hazelcast info</b>
+                    </div>
+                    <ul class="nav navbar-nav navbar-right">
+                        <content th:replace="fragments/top-nav :: li_user"></content>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+        <div class="right_col" role="main" style="min-height: 100vh">
+            <div class="row">
+                <div class="col-md-6 col-sm-6 ">
+                    <div class="x_panel">
+                        <div class="x_title">
+                            <h2>Quét post </h2>
+                            <div class="clearfix"></div>
+                        </div>
+                        <div class="x_content">
+                            <table class="table table-responsive table-striped table-bordered table-hover">
+                                <tr>
+                                    <th>SL Fb group ưu tiên chờ quét post</th>
+                                    <td th:text="${waitingScanPostPrioritySize}" style="width: 50%;"></td>
+                                </tr>
+                                <tr>
+                                    <th>SL Fb group chờ quét post</th>
+                                    <td th:text="${waitingScanPostSize}" style="width: 50%;"></td>
+                                </tr>
+                                <tr>
+                                    <th>SL Fb group đang quét post</th>
+                                    <td th:text="${GroupScanningPostSize}"></td>
+                                </tr>
+                                <tr>
+                                    <th>SL Acc đang quét post</th>
+                                    <td th:text="${amountAccScanningPost}"></td>
+                                </tr>
+                            </table>
+<!--                            <form data-parsley-validate class="form-horizontal form-label-left">-->
+<!--                                <div class="item form-group">-->
+<!--                                    <label class="col-form-label col-md-6 col-sm-3 label-align">SL Fb group ưu tiên chờ quét post:</label>-->
+<!--                                    <div class="col-md-4 col-sm-3">-->
+<!--                                        <p th:text="${waitingScanPostPrioritySize}"></p>-->
+<!--                                    </div>-->
+<!--                                </div>-->
+<!--                                <div class="ln_solid"></div>-->
+<!--                                <div class="item form-group">-->
+<!--                                    <label class="col-form-label col-md-6 col-sm-3 label-align">SL Fb group chờ quét post:</label>-->
+<!--                                    <div class="col-md-4 col-sm-3">-->
+<!--                                        <p th:text="${waitingScanPostSize}"></p>-->
+<!--                                    </div>-->
+<!--                                </div>-->
+<!--                                <div class="ln_solid"></div>-->
+<!--                                <div class="item form-group">-->
+<!--                                    <label class="col-form-label col-md-6 col-sm-3 label-align">SL Fb group đang quét post:</label>-->
+<!--                                    <div class="col-md-4 col-sm-3">-->
+<!--                                        <p th:text="${GroupScanningPostSize}"></p>-->
+<!--                                    </div>-->
+<!--                                </div>-->
+<!--                            </form>-->
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-sm-6 ">
+                    <div class="x_panel">
+                        <div class="x_title">
+                            <h2>Quét comment </h2>
+                            <div class="clearfix"></div>
+                        </div>
+                        <div class="x_content">
+                            <table class="table table-responsive table-striped table-bordered table-hover">
+                                <tr>
+                                    <th>SL Fb post ưu tiên chờ quét comment</th>
+                                    <td th:text="${waitingScanCmtPrioritySize}" style="width: 50%;"></td>
+                                </tr>
+                                <tr>
+                                    <th>SL Fb post chờ quét comment</th>
+                                    <td th:text="${waitingScanCmtSize}"></td>
+                                </tr>
+                                <tr>
+                                    <th>SL Fb post đang quét comment</th>
+                                    <td th:text="${PostScanningCmtSize}"></td>
+                                </tr>
+                                <tr>
+                                    <th>SL Acc đang quét comment</th>
+                                    <td th:text="${amountAccScanningCmt}"></td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-6 col-sm-6">
+                    <div class="x_panel">
+                        <div class="x_title">
+                            <h2>Thông tin node</h2>
+                            <div class="clearfix"></div>
+                        </div>
+                        <div class="x_content">
+                            <div class="panel-table-wrapper custom-scroll" style="overflow-x:auto;">
+                                <table class="table table-responsive table-striped table-bordered table-hover">
+                                    <thead>
+                                    <th >Stt</th>
+                                    <th >Node</th>
+                                    <th >Status</th>
+                                    <th >Amount Acc Active</th>
+                                    <th >Amount Acc Running</th>
+                                    </thead>
+                                    <tbody th:if="${listNode} != null">
+                                    <tr th:each="eachRow, iterStat : ${listNode}">
+                                        <td th:text="${iterStat.count}"></td>
+
+                                        <!-- Node -->
+                                        <td th:text="${eachRow.getNodeId()}"></td>
+
+                                        <!-- Status -->
+                                        <td th:text="${eachRow.getStatus()}"></td>
+
+                                        <!-- Amount Acc Active -->
+                                        <td th:text="${eachRow.getAmountAccActive()}"></td>
+
+                                        <!-- Amount Acc Running -->
+                                        <td th:text="${eachRow.getAmountAccRunning()}"></td>
+
+                                    </tr>
+                                    <tr th:if="${#lists.isEmpty(accActiveScan)}">
+                                        <td colspan="11" class="text-center thin-color"
+                                            style="font-size: .9em;">--- Danh sách trống ---
+                                        </td>
+                                    </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-sm-6">
+                    <div class="x_panel">
+                        <div class="x_title">
+                            <h2>Lượng request hiện tại</h2>
+                            <div class="clearfix"></div>
+                        </div>
+                        <div class="x_content">
+                            <div class="panel-table-wrapper custom-scroll" style="overflow-x:auto;">
+                                <table class="table table-responsive table-striped table-bordered table-hover">
+                                    <thead>
+                                    <th >Stt</th>
+                                    <th >Acc</th>
+                                    <th >Group config</th>
+                                    <th >Request 1 hour</th>
+                                    <th >Info</th>
+                                    </thead>
+                                    <tbody th:if="${accActiveScan} != null">
+                                    <tr th:each="eachRow, iterStat : ${accActiveScan}">
+                                        <td th:text="${iterStat.count}"></td>
+
+                                        <!-- Acc -->
+                                        <td th:text="${eachRow.fbAccountId}"></td>
+
+                                        <!-- Group config -->
+                                        <td th:text="${eachRow.group}"></td>
+
+                                        <!-- Request -->
+                                        <td th:text="${eachRow.currentRequest}"></td>
+
+                                        <!-- Info -->
+                                        <td th:text="${eachRow.otherInfo}"></td>
+
+                                    </tr>
+                                    <tr th:if="${#lists.isEmpty(accActiveScan)}">
+                                        <td colspan="11" class="text-center thin-color"
+                                            style="font-size: .9em;">--- Danh sách trống ---
+                                        </td>
+                                    </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <content th:replace="fragments/footer :: content"></content>
+</div>
+<content th:replace="fragments/init :: script"></content>
+
+<!-- FastClick -->
+<script th:src="@{/resources/gentelella-master/vendors/fastclick/lib/fastclick.js}"></script>
+<!-- jQuery Tags Input -->
+<script th:src="@{/resources/gentelella-master/vendors/jquery.tagsinput/src/jquery.tagsinput.js}"></script>
+
+<script type="text/javascript">
+    var CONTEXT_PATH = $('#contextPath').val();
+
+</script>
+
+<script>
+    $(document).ready(function () {
+    })
+
+</script>
+
+</body>
+
+</html>

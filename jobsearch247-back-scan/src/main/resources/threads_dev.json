@@ -1,0 +1,13 @@
+{
+  "threads": [
+    {
+      "id": "ProcessFilterRecruiterCandidateForComment-001",
+      "order": 2,
+      "name": "Process filter recruiter & candidate for cmt",
+      "className": "vn.yotel.jobsearch247.backscan.thread.ProcessFilterRecruiterCandidateForComment",
+      "autoStart": false,
+      "delayTime": 10,
+      "params": {}
+    }
+  ]
+}

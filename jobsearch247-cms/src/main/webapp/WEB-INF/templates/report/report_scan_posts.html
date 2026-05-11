@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+    <title></title>
+    <content th:replace="fragments/init :: head"></content>
+</head>
+<style>
+    #email_errors {
+        padding: 11px;
+        margin-bottom: 0px;
+        margin-top: 15px;
+    }
+
+    .btn-circle {
+        width: 30px;
+        height: 30px;
+        text-align: center;
+        padding: 6px 0;
+        font-size: 12px;
+        line-height: 1.428571429;
+        border-radius: 15px;
+        background-color: #117a8b !important;
+        border-color: #10707f !important;
+    }
+</style>
+<body class="nav-md">
+<div class="container body">
+    <div class="main_container">
+        <content th:replace="fragments/menu-bar :: content"></content>
+        <div class="top_nav">
+            <div class="nav_menu" style="background-color: seagreen">
+                <nav>
+                    <div class="nav toggle">
+                        <a id="menu_toggle"><i class="fa fa-bars"></i></a>
+                    </div>
+                    <div class="nav toggle" style="width: auto;padding-top: 10px">
+                        <b id="titlePage" style="font-size: x-large; color: white">Báo cáo lượng post</b>
+                    </div>
+                    <ul class="nav navbar-nav navbar-right">
+                        <content th:replace="fragments/top-nav :: li_user"></content>
+                        <li>
+                            <a th:href="@{/report/report_scan_posts.html}" class="btn btn-action-top-nav"><i class="fa fa-refresh"></i>&nbsp;Refresh</a>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+
+        <div class="right_col" role="main" style="min-height: 100vh">
+            <div class="row">
+                <div class="col-md-12 col-sm-12 col-xs-12">
+                    <div class="x_panel">
+                        <div class="x_content">
+                            <input type="hidden" th:value="@{/}" id="contentPath">
+                            <form role="form" th:action="@{/report/report_scan_posts.html}"
+                                  method="POST">
+                                <div class="row">
+                                    <div class="col-lg-3 col-sm-12 col-sm-4 col-xs-12">
+                                        <label>Từ ngày - đến ngày</label>
+                                        <div class="input-prepend input-group">
+                                            <span class="add-on input-group-addon"><i class="glyphicon glyphicon-calendar fa fa-calendar"></i></span>
+                                            <input type="text" name="fromDate" id="fromDate" hidden="true" th:value="${fromDate}"/>
+                                            <input type="text" name="toDate" id="toDate" hidden="true" th:value="${toDate}"/>
+                                            <input type="text" style="width: 100%" name="date_range" id="reservationtime" class="form-control span4"
+                                                   value="08/01/2013 - 08/01/2013" th:value="${fromDate} + ' - ' + ${toDate}" readonly="readonly"/>
+                                        </div>
+                                    </div>
+<!--                                    <div class="col-lg-2 col-sm-6 col-xs-12">-->
+<!--                                        <label>Fb Account Id</label>-->
+<!--                                        <div>-->
+<!--                                            <input class="form-control" name="fbAccountId" type="text" placeholder="Fb Account Id" th:value="*{fbAccountId}">-->
+<!--                                        </div>-->
+<!--                                    </div>-->
+                                    <div class="col-lg-2 col-xs-6 col-sm-12">
+                                        <label>&nbsp;</label>
+                                        <div>
+                                            <button type="submit" id="btnSearch" class="btn btn-round btn-basic-yotel"><i class="fa fa-search"></i>
+                                                Tìm kiếm
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </form>
+                            <div class="panel-table-wrapper custom-scroll" style="overflow-x:auto;">
+                                <table id="tableDataRpt" class="table table-responsive table-striped table-bordered table-hover">
+                                    <thead>
+                                        <th name="stt">Stt&nbsp;&nbsp;</th>
+                                        <th >Ngày</th>
+                                        <th >FbGroupId</th>
+                                        <th >FbGroupName</th>
+                                        <th >Số lượng</th>
+                                        <th data-toggle="tooltip" title="Số lượng posts /ngày">SL FB suggest</th>
+                                        <th >Tỉ lệ</th>
+                                    </thead>
+                                    <tbody th:if="${page.content} != null">
+                                    <tr th:each="rptSummaryPostDaily, iterStat : ${page.content}">
+                                        <td th:text="${iterStat.count}"></td>
+                                        <!-- Ngày tạo -->
+                                        <td th:text="${#dates.format(rptSummaryPostDaily.dateRpt, 'dd/MM/yyyy')}"></td>
+                                        
+                                        <!-- FbGroupId -->
+                                        <td th:text="${rptSummaryPostDaily.fbGroupId}"></td>
+
+                                        <!-- FbGroupName -->
+                                        <td th:text="${rptSummaryPostDaily.fbGroupName}"></td>
+
+                                        <!-- Số lượng -->
+                                        <td th:text="${rptSummaryPostDaily.amountPost}"></td>
+
+                                        <!-- SL FB suggest -->
+                                        <td th:text="${rptSummaryPostDaily.amountPostFbSuggest}"></td>
+
+                                        <!-- Tỉ lệ -->
+                                        <td><span th:text="${rptSummaryPostDaily.rate}"></span>%</td>
+
+                                    </tr>
+                                    <tr th:if="${#lists.isEmpty(page.getContent())}">
+                                        <td colspan="7" class="text-center thin-color"
+                                            style="font-size: .9em;">--- Danh sách trống ---
+                                        </td>
+                                    </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <content th:replace="fragments/panigator :: content(page = ${page})"></content>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- row -->
+        </div>
+    </div>
+    <content th:replace="fragments/footer :: content"></content>
+</div>
+<!-- /#wrapper -->
+
+<content th:replace="fragments/init :: script"></content>
+
+<script th:inline="javascript">
+    /*<![CDATA[*/
+    var contentPath = $('#contentPath').val();
+    /*]]>*/
+</script>
+<script type="text/javascript">
+    $('#reservationtime').daterangepicker({
+        // "timePicker": true,
+        // "timePicker24Hour": true,
+        // "timePickerIncrement": 1,
+        "format": 'DD/MM/YYYY',
+        ranges: {
+            'Today': [moment(), moment()],
+            'Yesterday': [moment().subtract(1, 'days'), moment().subtract(1, 'days')],
+        },
+        alwaysShowCalendars: true,
+    }, function (start, end, label) {
+        $('#fromDate').val(start.format('DD/MM/YYYY'));
+        $('#toDate').val(end.format('DD/MM/YYYY'));
+    });
+</script>
+<script type="text/javascript">
+    function deleteConfirm(key) {
+        BootstrapDialog.show({
+            title: '<b>XÁC NHẬN XÓA BỎ</b>',
+            message: `<span class="thin-color">Bạn chắc chắn muốn</span> <span class="error-text-color">xóa</span> Tài khoản <span class="main-color">${key}</span><span class="thin-color"> không ?</span><br><span class="main-color" style="font-size: .9em;">Bấm OK để xác nhận</span>`,
+            buttons: [{
+                label: 'CANCEL',
+                action: function (dialogItself) {
+                    dialogItself.close();
+                }
+            }, {
+                label: 'OK',
+                cssClass: 'btn-submit',
+                action: function (dialogItself) {
+                    window.location.href = contentPath + 'account/delete/' + key + '/user_list.html';
+                }
+            }]
+        });
+    }
+</script>
+
+<script type="text/javascript">
+    function resetPasswordConfirm(key) {
+        BootstrapDialog.show({
+            title: '<b>XÁC NHẬN THAY ĐỔI</b>',
+            message: 'Bạn có chắc chắn muốn thiêt lập lại mật khẩu Tài khoản có userName là ' + key + ' về mật khẩu mặc định không ? Bấm Reset để xách nhận.',
+            message: `<span class="thin-color">Bạn có chắc chắn muốn</span> đặt lại mật khẩu cho Tài khoản <span class="main-color">${key}</span><span class="thin-color"> không ?</span><br><span class="main-color" style="font-size: .9em;">Bấm OK để xác nhận</span>`,
+
+            buttons: [{
+                label: 'CANCEL',
+                action: function (dialogItself) {
+                    dialogItself.close();
+                }
+            }, {
+                label: 'OK',
+                cssClass: 'btn-submit',
+                action: function (dialogItself) {
+                    window.location.href = contentPath + 'account/reset/' + key + '/user_list.html';
+                }
+            }]
+        });
+    }
+</script>
+
+<script>
+    $(document).ready(function () {
+        $('[data-toggle="tooltip"]').tooltip();
+        if ($('#tableDataRpt').children('tbody').first().children('tr').first().children().size() != 1) {
+            $('#tableDataRpt').DataTable({
+                paging: false
+            });
+            $('#tableDataRpt_wrapper').children("div[class='row']").remove();
+        }
+    });
+</script>
+
+
+<script type="text/javascript">
+    $("#email_errors").hide().fadeIn(0).delay(1000).fadeOut(500);
+    $("#not_found_message").hide().fadeIn(0).delay(1000).fadeOut(500);
+</script>
+</body>
+
+</html>

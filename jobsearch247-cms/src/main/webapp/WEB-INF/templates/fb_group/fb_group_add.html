@@ -1,0 +1,480 @@
+    <!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+    <title>Thêm mới group</title>
+    <content th:replace="fragments/init :: head"></content>
+    <link rel="stylesheet" href="https://joshuajohnson.co.uk/Choices/assets/styles/choices.min.css?version=7.0.0">
+    <script src="https://joshuajohnson.co.uk/Choices/assets/scripts/choices.min.js?version=7.0.0"></script>
+    <style>
+        #errorMessage {
+            padding: 8px;
+            background-color: #ff816b;
+        }
+
+        .role-content .label-role:last-child {
+            margin-bottom: 0;
+        }
+
+        .label-role span {
+            font-size: .8em !important;
+            letter-spacing: .1em;
+            cursor: pointer;
+            background: var(--main-color);
+            padding: 2px 5px;
+            color: #fff;
+            line-height: 1;
+            font-weight: 700;
+        }
+
+        .label-role input {
+            margin-top: 0;
+        }
+
+        .label-role input {
+            margin-right: 7px;
+        }
+
+        @media (max-width: 767px) {
+            .label-role {
+                margin-bottom: 7px;
+            }
+
+            .label-role input {
+                height: unset !important;
+            }
+
+            .label-role span {
+                font-size: .85em !important;
+            }
+        }
+
+
+        .tag::after {
+            display: none;
+        }
+
+        .choices__list--dropdown {
+            z-index: 999;
+        }
+
+
+    </style>
+</head>
+<body class="nav-md">
+<div class="container body">
+    <div class="main_container">
+        <content th:replace="fragments/menu-bar :: content"></content>
+        <input type="hidden" id="contextPath" th:value="@{/}">
+        <div class="top_nav">
+            <div class="nav_menu" style="background-color: seagreen">
+                <nav>
+                    <div class="nav toggle">
+                        <a id="menu_toggle"><i class="fa fa-bars"></i></a>
+                    </div>
+                    <div class="nav toggle" style="width: auto;padding-top: 10px">
+                        <b id="titlePage" style="font-size: x-large; color: white">Thêm mới group</b>
+                    </div>
+                    <ul class="nav navbar-nav navbar-right">
+                        <content th:replace="fragments/top-nav :: li_user"></content>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+        <div class="right_col" role="main" style="min-height: 100vh">
+            <div class="row breadcrumb-wrapper">
+                <div class="col-md-12 col-sm-12 col-xs-12 breadcrumb-wrapper">
+                    <ol class="breadcrumb breadcrumb-custom" style="background-color: #d7e2e4">
+                        <li class="breadcrumb-item active">Quản lý</li>
+                        <li class="breadcrumb-item">
+                            <a th:href="@{/fb_group/fb_group_list.html}" data-toggle="tooltip" title="Trở Về Danh Sách">Danh
+                                sách group</a>
+                        </li>
+                        <li class="breadcrumb-item active">Thêm mới</li>
+                    </ol>
+                </div>
+            </div>
+
+            <div class="row">
+                <!--                <div class="col-md-12 col-sm-12 col-xs-12">-->
+                <!--                    <div class="x_panel">-->
+                <!--                        <div class="x_content">-->
+                <!--                            <div class="col-lg-5 col-xs-12">-->
+                <!--                                <div class="form-group">-->
+                <!--                                    <label style="display: inline-flex;">Link Group</label>-->
+                <!--                                    <div>-->
+                <!--                                        <input class="form-control" type="text" id="linkGroup"/>-->
+                <!--                                    </div>-->
+                <!--                                </div>-->
+
+                <!--                            </div>-->
+                <!--                            <div class="col-lg-1 col-xs-12">-->
+                <!--                                <div class="form-group">-->
+                <!--                                    <label style="display: inline-flex;">&nbsp;</label>-->
+                <!--                                    <div>-->
+                <!--                                        <button id="getInfo" class="btn btn-round btn-basic-yotel"-->
+                <!--                                                onclick="scanInfoGroup()">-->
+                <!--                                            <i id="spinnerScanGroup" class="fa fa-spinner fa-spin"-->
+                <!--                                               style="display: none"></i> Tìm Group-->
+                <!--                                        </button>-->
+                <!--                                    </div>-->
+                <!--                                </div>-->
+                <!--                            </div>-->
+                <!--                        </div>-->
+                <!--                    </div>-->
+                <!--                </div>-->
+                <div class="col-md-12 col-sm-12 col-xs-12">
+                    <div class="x_panel">
+                        <div class="x_content">
+                            <form class="addForm" id="formSubmit" th:object="${fbGroup}"
+                                  th:action="@{/fb_group/fb_group_add.html}" method="POST">
+                                <div class="alert alert-danger" id="errorMessage"
+                                     style="text-align:left; color: white; font-weight: bold; font-size: 13px;"
+                                     th:each="err: ${#fields.errors('*')}" th:text="${err}"></div>
+                                <div class="col-lg-6 col-xs-12">
+                                    <div class="form-group">
+                                        <label style="display: inline-flex;">FB Group Id</label>
+                                        <div>
+                                            <input class="form-control" type="text" id="fbGroupId" name="fbGroupId"
+                                                   required th:field="*{fbGroupId}"/>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label style="display: inline-flex;">FB Group Name</label>
+                                        <div>
+                                            <input class="form-control" type="text" id="fbGroupName" name="fbGroupName"
+                                                   required th:field="*{fbGroupName}"/>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label style="display: inline-flex;">Lượng post / ngày</label>
+                                        <div>
+                                            <input class="form-control" type="text" id="amountPostDaily"
+                                                   name="amountPostDaily" th:field="*{amountPostDaily}"/>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label style="display: inline-flex;">Khu vực</label>
+                                        <div>
+                                            <input class="form-control" type="text" id="area" name="area" required
+                                                   th:field="*{area}"/>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Loại group</label>
+                                        <div>
+                                            <select class="form-control selectpicker" id="type" th:field="*{type}">
+                                                <option value="1">Public Group</option>
+                                                <option value="0">Private Group</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label style="display: inline-flex;">Tài khoản quét</label>
+                                        <select class="form-control"
+                                                id="choices-multiple-remove-button" multiple>
+                                            <option value="">Thêm mới</option>
+                                            <option th:each="item :${listFbAccountScan}"
+                                                    th:value="${item.fbAccountId}"
+                                                    th:text="${item.fbUserName}">
+                                            </option>
+                                        </select>
+                                        <input hidden name="stringFbAccountScan" id="stringFbAccountScan"/>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Trạng thái</label>
+                                        <div>
+                                            <select class="form-control selectpicker" th:field="*{status}">
+                                                <option value="1">Hoạt động</option>
+                                                <option value="0">Ngừng hoạt động</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Trạng thái quét posts</label>
+                                        <div>
+                                            <select class="form-control selectpicker" th:field="*{stateScanPosts}">
+                                                <option value="1">Bật</option>
+                                                <option value="0">Tắt</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Trạng thái quét comments</label>
+                                        <div>
+                                            <select class="form-control selectpicker" th:field="*{stateScanComments}">
+                                                <option value="1">Bật</option>
+                                                <option value="0">Tắt</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12">
+                                    <div class="form-group pull-left">
+                                        <button type="button" id="btnSubmit" class="btn btn-round btn-basic-yotel">Thêm
+                                            mới
+                                        </button>
+                                        <a th:href="@{/fb_group/fb_group_list.html}"
+                                           class="btn btn-round btn-cancel-yotel">Hủy bỏ</a>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <content th:replace="fragments/footer :: content"></content>
+</div>
+<content th:replace="fragments/init :: script"></content>
+<script th:src="@{/resources/gentelella-master/vendors/jquery.tagsinput/src/jquery.tagsinput.js}"></script>
+<script src="path/to/jquery.multi-select.js" type="text/javascript"></script>
+<script type="text/javascript">
+    var CONTEXT_PATH;
+    $(document).ready(function () {
+        CONTEXT_PATH = $('#contextPath').val();
+    });
+    $('#btnSubmit').on('click', function () {
+        var check = checkGroupNotExist();
+        if (!check) {
+            return;
+        }
+        var fbAccountScanSelected = $('#choices-multiple-remove-button').val();
+        $('#stringFbAccountScan').val(fbAccountScanSelected && fbAccountScanSelected.length ? fbAccountScanSelected.join(",") : 'empty');
+        $('#formSubmit').get(0).submit();
+    });
+
+    var multipleCancelButton = new Choices('#choices-multiple-remove-button', {
+        removeItemButton: true,
+    });
+
+    $('#pre-selected-options').multiSelect();
+    $(function () {
+        $('#datetimepicker1').datetimepicker({
+            defaultDate: new Date(),
+            format: 'DD/MM/YYYY HH:mm'
+        });
+    });
+
+    var location_autocomplete;
+    $.ajax({
+        url: CONTEXT_PATH + "location-area/list/location",
+        type: 'GET',
+        headers: {
+            accept: 'application/json'
+        },
+        data: {},
+        success: function (result) {
+            location_autocomplete =
+                autocomplete(document.getElementById("listFbAccountIdScan"), result);
+        },
+    }).always(function (ketqua) {
+    });
+
+    function initJobTags(inputValue) {
+        var locationInput = $('#listFbAccountIdScan');
+        locationInput.val(inputValue);
+        locationInput.tagsInput({
+            width: 'auto',
+            defaultText: 'Thêm từ',
+            height: '60px',
+            allowDuplicates: false,
+        });
+    }
+
+    $.ajax({
+        url: CONTEXT_PATH + "fb_group/listAccScan",
+        method: 'POST',
+        headers: {
+            Accept: "application/json",
+        },
+        success: function (response) {
+            initJobTags(response.join(','));
+        }
+    })
+
+    // Quét thông tin group từ link
+    function scanInfoGroup() {
+        var linkGroup = $('#linkGroup').val();
+
+        /** Disable button Tìm group and show spinner */
+        $('#getInfo').attr("disabled", "disabled");
+        $('#spinnerScanGroup').show();
+
+        /** Valid form link group */
+        if (linkGroup == '') {
+            $('#linkGroup').attr("placeholder", "Chưa nhập link group!");
+            return;
+        }
+
+        /** Push to queue scan info */
+        $.ajax({
+            url: CONTEXT_PATH + "fb_group/scan_info_group.api",
+            method: 'GET',
+            data: {
+                linkGroup: linkGroup,
+            },
+            success: function (response) {
+                new PNotify({
+                    title: 'Đang xử lý lấy thông tin!',
+                    text: 'Hãy đợi và ngừng nhập một lát!',
+                    type: 'info',
+                    styling: 'bootstrap3',
+                    animateSpeed: 'fast',
+                    delay: 8000
+                });
+            }
+        })
+
+        /** Loop call get info group */
+        var flagReloadResult = true;
+        setInterval(function () {
+            if (!flagReloadResult) {
+                clearInterval(this);
+            } else {
+                $.ajax({
+                    url: CONTEXT_PATH + "fb_group/get_result_scan_info_group.api",
+                    method: 'GET',
+                    headers: {
+                        Accept: "application/json"
+                    },
+                    data: {
+                        linkGroup: linkGroup,
+                    },
+                    success: function (response) {
+                        if (response.status == 'SUCCESS' || response.status == 'ERROR_DATA_EXIST') {
+                            console.log(response);
+                            /** Stop loop get data */
+                            flagReloadResult = false;
+
+                            /** Fill data */
+                            var fbGroup = response.data;
+                            $('#fbGroupId').val(fbGroup.fbGroupId);
+                            $('#fbGroupName').val(fbGroup.fbGroupName);
+                            $('#amountPostDaily').val(fbGroup.amountPostDaily);
+                            $('#area').val(fbGroup.area);
+                            $('#type').val(fbGroup.type).change();
+
+                            /** Cancel disable button */
+                            $('#getInfo').removeAttr("disabled");
+                            $('#spinnerScanGroup').hide();
+
+                            /** Notify success */
+                            new PNotify({
+                                title: 'Đã lấy thông tin group',
+                                // text: 'Đã lấy thông tin group',
+                                type: 'success',
+                                styling: 'bootstrap3',
+                                animateSpeed: 'fast',
+                                delay: 5000
+                            });
+                            /** Notify if data exist */
+                            if (response.status == 'ERROR_DATA_EXIST') {
+                                new PNotify({
+                                    title: 'Group đã tồn tại',
+                                    type: 'error',
+                                    styling: 'bootstrap3',
+                                    animateSpeed: 'fast',
+                                    delay: 10000
+                                });
+                            }
+                        } else if (response.status == 'PENDING') {
+                            console.log("PENDING")
+                        }
+                    }
+                })
+            }
+        }, 1000);
+    }
+
+    function checkGroupNotExist() {
+        var checkDone = false, allowCreate = false;
+        var fbGroupId = $('#fbGroupId').val();
+
+        $.ajax({
+            async: false,
+            url: CONTEXT_PATH + "fb_group/check_allow_create_group.api",
+            method: 'GET',
+            headers: {
+                Accept: "application/json"
+            },
+            data: {
+                fbGroupId: fbGroupId,
+            },
+            success: function (response) {
+                if (response.data == 'notExist') {
+                    allowCreate = true;
+                } else {
+                    /** Notify if data exist */
+                    new PNotify({
+                        title: 'Group đã tồn tại',
+                        type: 'error',
+                        styling: 'bootstrap3',
+                        animateSpeed: 'fast',
+                        delay: 10000
+                    });
+                }
+                checkDone = true;
+            }
+        })
+
+        return allowCreate;
+    }
+</script>
+
+<script>
+    $(document).ready(function () {
+        $('.addForm').bootstrapValidator({
+            feedbackIcons: {
+                valid: 'glyphicon glyphicon-ok',
+                invalid: 'glyphicon glyphicon-remove',
+                validating: 'glyphicon glyphicon-refresh'
+            },
+            fields: {
+                email: {
+                    validators: {
+                        notEmpty: {
+                            message: 'Địa chỉ email không được bỏ trống'
+                        },
+                        emailAddress: {
+                            message: 'Địa chỉ email không đúng định dạng'
+                        },
+                        stringLength: {
+                            min: 0,
+                            max: 50,
+                            message: 'Địa chỉ email lớn hơn 50 kí tự'
+                        }
+                    }
+                },
+                userName: {
+                    validators: {
+                        notEmpty: {
+                            message: 'Tên đăng nhập không được bỏ trống'
+                        },
+                        stringLength: {
+                            min: 0,
+                            max: 20,
+                            message: 'Tên đăng nhập có độ dài nhỏ hơn 20 kí tự'
+                        }
+                    }
+                },
+                fullName: {
+                    validators: {
+                        notEmpty: {
+                            message: 'Tên người dùng không được bỏ trống'
+                        }
+                    }
+                }
+            }
+        })
+    })
+
+</script>
+
+<script>
+    $("#errorMessage").hide().fadeIn(0).delay(3000).fadeOut(500);
+</script>
+</body>
+
+</html>

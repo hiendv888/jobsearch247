@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+    <title>Quản lý từ khóa tuyển dụng</title>
+    <content th:replace="fragments/init :: head"></content>
+    <style>
+        #errorMessage {
+            padding: 8px;
+            background-color: #ff816b;
+        }
+        .role-content {
+            border-radius: 7px;
+            padding: 11px 12px;
+            border: 1px solid #d4d4d4;
+        }
+        .role-content .label-role:last-child {
+            margin-bottom: 0;
+        }
+        .label-role span {
+            font-size: .8em!important;
+            letter-spacing: .1em;
+            cursor: pointer;
+            background: var(--main-color);
+            padding: 2px 5px;
+            color: #fff;
+            line-height: 1;
+            font-weight: 700;
+        }
+        .label-role input {
+            margin-top: 0;
+        }
+        .label-role {
+            display: flex;
+            align-items: center;
+        }
+        .label-role input {
+            margin-right: 7px;
+        }
+        @media(max-width: 767px) {
+            .label-role {
+                margin-bottom: 7px;
+            }
+            .label-role input {
+                height: unset!important;
+            }
+            .label-role span {
+                font-size: .85em!important;
+            }
+        }
+
+        .tagsinput {
+            border-radius: 10px;
+        }
+
+        .tag::after {
+            display: none;
+        }
+    </style>
+</head>
+<body class="nav-md">
+<div class="container body">
+    <div class="main_container">
+        <content th:replace="fragments/menu-bar :: content"></content>
+        <input type="hidden" id="contextPath" th:value="@{/}">
+        <div class="top_nav">
+            <div class="nav_menu" style="background-color: seagreen">
+                <nav>
+                    <div class="nav toggle">
+                        <a id="menu_toggle"><i class="fa fa-bars"></i></a>
+                    </div>
+                    <div class="nav toggle" style="width: auto;padding-top: 10px">
+                        <b id="titlePage" style="font-size: x-large; color: white">Quản lý từ khóa tuyển dụng</b>
+                    </div>
+                    <ul class="nav navbar-nav navbar-right">
+                        <content th:replace="fragments/top-nav :: li_user"></content>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+        <div class="right_col" role="main" style="min-height: 100vh">
+            <div class="row">
+                <div class="col-md-12 col-sm-12 col-xs-12">
+                    <div class="x_panel">
+                        <div class="x_content">
+                            <div class="control-group col-lg-12 col-sm-12 col-sm-3 col-xs-12" style="margin-bottom: 10px">
+                                <label>Từ khóa &nbsp;</label><span>(chữ in thường)</span>
+                                <input id="listKeywordRecruit" type="text" class="tags form-control" />
+                            </div>
+                            <div class="control-group col-lg-12 col-sm-12 col-sm-3 col-xs-12" style="margin-bottom: 10px">
+                                <button type="button" id="btnSubmit" class="btn btn-round btn-basic-yotel"
+                                        onclick="updateKeywordRecruit()">Cập nhật</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-12 col-sm-12 col-xs-12">
+
+                </div>
+            </div>
+        </div>
+    </div>
+    <content th:replace="fragments/footer :: content"></content>
+</div>
+<content th:replace="fragments/init :: script"></content>
+
+<!-- FastClick -->
+<script th:src="@{/resources/gentelella-master/vendors/fastclick/lib/fastclick.js}"></script>
+<!-- jQuery Tags Input -->
+<script th:src="@{/resources/gentelella-master/vendors/jquery.tagsinput/src/jquery.tagsinput.js}"></script>
+
+<script type="text/javascript">
+    var CONTEXT_PATH = $('#contextPath').val();
+
+
+    $(function () {
+        $.ajax({
+            async:false,
+            url: CONTEXT_PATH + "keyword/list_keyword_recruit.json",
+            method: 'post',
+            headers: {
+                Accept : "application/json",
+                // 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+            },
+            data: {
+            },
+            success: function (response) {
+                console.log(response);
+                var listKeywordRecruit = response;
+                var valueTagInput = "", isFirst = true;
+                listKeywordRecruit.forEach(keyword => {
+                    if(!isFirst) {
+                        valueTagInput += ", ";
+                    } else {
+                        isFirst = false;
+                    }
+                    valueTagInput += keyword;
+                })
+
+                $('#listKeywordRecruit').val(valueTagInput);
+
+            }
+        })
+
+        $('#listKeywordRecruit').tagsInput({
+            width:'auto',
+            defaultText:'Thêm từ',
+            height:'300px',
+            allowDuplicates: false,
+        });
+    });
+
+    function updateKeywordRecruit() {
+        var listKeywordRecruit = $('#listKeywordRecruit').val();
+        $.ajax({
+            async:false,
+            url: CONTEXT_PATH + "keyword/update_list_keyword_recruit.api",
+            method: 'POST',
+            headers: {
+                Accept : "application/json",
+                // "Content-type": "text/html",
+                // Accept : "*/*",
+                // Accept : "text/html",
+                // 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+            },
+            data: {
+                listKeywordRecruit: listKeywordRecruit
+            },
+            // dataType: 'json',
+            success: function (response) {
+                console.log(response);
+                // window.location.reload();
+                /** Notify success */
+                new PNotify({
+                    title: 'Đã cập nhật',
+                    // text: 'Đã lấy thông tin group',
+                    type: 'success',
+                    styling: 'bootstrap3',
+                    animateSpeed: 'fast',
+                    delay: 2000
+                });
+            }
+        })
+    }
+</script>
+
+<script>
+    $(document).ready(function () {
+    })
+
+</script>
+
+<script>
+    $("#errorMessage").hide().fadeIn(0).delay(3000).fadeOut(500);
+</script>
+</body>
+
+</html>
