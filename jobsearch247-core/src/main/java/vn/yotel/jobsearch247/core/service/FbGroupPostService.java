@@ -58,4 +58,6 @@ public interface FbGroupPostService extends GenericBo<FbGroupPost, Long> {
     FbGroupPost getOneRecruitPost();
 
     FbGroupPost getOneRecruitPostByFbGroupId(String fbGroupId);
+
+    long countNewPosts(Date startOfDay);
 }

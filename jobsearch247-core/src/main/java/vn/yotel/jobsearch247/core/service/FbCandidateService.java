@@ -50,5 +50,7 @@ public interface FbCandidateService extends GenericBo<FbCandidate, Long> {
 
     List<BigInteger> getTotalCrawl(Date atTime, Date sevenDayAgo, Date thirtyDayAgo);
 
+    long countNewCandidates(Date startOfDay);
+
     FbCandidate getOneBeforeId(Long lastId);
 }

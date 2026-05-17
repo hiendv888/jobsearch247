@@ -111,6 +111,12 @@
                                         </div>
                                     </div>
                                     <div class="form-group">
+                                        <label style="display: inline-flex;">Khu vực</label>
+                                        <div>
+                                            <input class="form-control" type="text" id="area" name="area" required th:field="*{area}"/>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
                                         <label style="display: inline-flex;">Tài khoản quét</label>
                                         <select class="form-control" th:value="${list}"
                                                 id="choices-multiple-remove-button" multiple>

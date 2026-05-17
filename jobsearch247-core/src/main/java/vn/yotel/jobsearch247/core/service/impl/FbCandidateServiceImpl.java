@@ -125,6 +125,11 @@ public class FbCandidateServiceImpl extends GenericBoImpl<FbCandidate, Long> imp
     }
 
     @Override
+    public long countNewCandidates(Date startOfDay) {
+        return fbCandidateRepo.countNewCandidates(startOfDay);
+    }
+
+    @Override
     public FbCandidate getOneBeforeId(Long lastId) {
         return fbCandidateRepo.getOneBeforeId(lastId);
     }

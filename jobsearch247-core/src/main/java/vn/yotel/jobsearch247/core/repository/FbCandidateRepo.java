@@ -398,13 +398,15 @@ public interface FbCandidateRepo extends JpaRepository<FbCandidate, Long> {
     List<Object[]> searchByCandidate(@Param("customer_user_id") Long customerUserId,
                                      @Param("candidate_id") Long candidateId);
 
-    @Query(
-            value = "select count(id) count from candidate_job cj " +
+    @Query(value = "select count(id) count from candidate_job cj " +
                     "where cj.created_time > :sevenDayAgo " +
                     "and cj.created_time < :atTime union all " +
                     "select count(id) count from candidate_job cj where cj.created_time > :thirtyDayAgo " +
                     "and cj.created_time < :atTime", nativeQuery = true)
     List<BigInteger> getTotalCrawl(@Param("atTime") Date atTime, @Param("sevenDayAgo") Date sevenDayAgo, @Param("thirtyDayAgo") Date thirtyDayAgo);
+
+    @Query(value = "select count(id) from candidate_job where created_time >= :startOfDay", nativeQuery = true)
+    long countNewCandidates(@Param("startOfDay") Date startOfDay);
 
     @Query(value = "select f from FbCandidate f where f.info is null ")
     Page<FbCandidate> getListEmptyInfo(Pageable pageable);

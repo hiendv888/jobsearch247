@@ -203,6 +203,7 @@ public class FbGroupController {
         fbGroupDb.setFbGroupId(fbGroup.getFbGroupId());
         fbGroupDb.setFbGroupName(fbGroup.getFbGroupName());
         fbGroupDb.setFbAccountId(fbGroup.getFbAccountId());
+        fbGroupDb.setArea(fbGroup.getArea());
         fbGroupDb.setType(fbGroup.getType());
         fbGroupDb.setStatus(fbGroup.getStatus());
         fbGroupDb.setStateScanPosts(fbGroup.getStateScanPosts());

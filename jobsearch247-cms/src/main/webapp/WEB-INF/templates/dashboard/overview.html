@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+    <title>Dashboard Overview</title>
+    <content th:replace="fragments/init :: head"></content>
+</head>
+<body class="nav-md">
+<div class="container body">
+    <div class="main_container">
+        <content th:replace="fragments/menu-bar :: content"></content>
+        <div class="top_nav">
+            <div class="nav_menu" style="background-color: seagreen">
+                <nav>
+                    <div class="nav toggle">
+                        <a id="menu_toggle"><i class="fa fa-bars"></i></a>
+                    </div>
+                    <div class="nav toggle" style="width: auto;padding-top: 10px">
+                        <b id="titlePage" style="font-size: x-large; color: white">Dashboard Overview</b>
+                    </div>
+                    <div class="nav navbar-nav navbar-right">
+                        <content th:replace="fragments/top-nav :: li_user"></content>
+                    </div>
+                </nav>
+            </div>
+        </div>
+
+        <div class="right_col" role="main" style="min-height: 100vh">
+            <!-- top tiles -->
+            <div class="row tile_count">
+                <div class="col-md-4 col-sm-4 col-xs-6 tile_stats_count">
+                    <span class="count_top"><i class="fa fa-user"></i> Số ứng viên mới (Hôm nay)</span>
+                    <div class="count green" th:text="${newCandidatesToday}">0</div>
+                </div>
+                <div class="col-md-4 col-sm-4 col-xs-6 tile_stats_count">
+                    <span class="count_top"><i class="fa fa-newspaper-o"></i> Bài viết quét được mới (Hôm nay)</span>
+                    <div class="count blue" th:text="${newPostsToday}">0</div>
+                </div>
+            </div>
+            <!-- /top tiles -->
+
+            <div class="row">
+                <div class="col-md-12 col-sm-12 col-xs-12">
+                    <div class="x_panel">
+                        <div class="x_title">
+                            <h2>Hệ thống JobSearch247</h2>
+                            <div class="clearfix"></div>
+                        </div>
+                        <div class="x_content">
+                            <p>Chào mừng bạn quay trở lại hệ thống quản trị JobSearch247. Sử dụng thanh menu bên trái để quản lý dữ liệu.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <content th:replace="fragments/footer :: content"></content>
+</div>
+<content th:replace="fragments/init :: script"></content>
+</body>
+</html>

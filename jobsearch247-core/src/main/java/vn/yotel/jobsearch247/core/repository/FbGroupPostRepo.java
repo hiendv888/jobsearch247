@@ -180,6 +180,9 @@ public interface FbGroupPostRepo extends JpaRepository<FbGroupPost, Long> {
     @Query(value = "select * from fb_group_post where (:fromId is null or id > :fromId) and fb_post_created_date is null and page_url is not null limit 1", nativeQuery = true)
     FbGroupPost getOneForConvertDate(@Param("fromId") Long fromId);
 
+    @Query(value = "select count(id) from fb_group_post where created_date >= :startOfDay", nativeQuery = true)
+    long countNewPosts(@Param("startOfDay") Date startOfDay);
+
     @Query(value = "SELECT p FROM FbGroupPost p WHERE p.status = 1 " +
                                                 "AND (p.fbPostCreatedDate BETWEEN :fromTime AND :toTime) " +
                                                 "AND p.locationId is not null " +

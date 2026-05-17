@@ -144,6 +144,11 @@ public class FbGroupPostServiceImpl extends GenericBoImpl<FbGroupPost, Long> imp
         return fbGroupPostRepo.getOneRecruitPostByFbGroupId(fbGroupId);
     }
 
+    @Override
+    public long countNewPosts(Date startOfDay) {
+        return fbGroupPostRepo.countNewPosts(startOfDay);
+    }
+
     /*@Override
     public FbGroupPost getFbGroupPostByStatus1AndBestLastTimeScanCmt() {
         return fbGroupPostRepo.getFbGroupPostByStatus1AndBestLastTimeScanCmt();

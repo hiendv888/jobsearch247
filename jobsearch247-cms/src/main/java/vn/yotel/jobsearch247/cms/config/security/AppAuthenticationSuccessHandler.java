@@ -50,9 +50,9 @@ public class AppAuthenticationSuccessHandler implements AuthenticationSuccessHan
             }
         }
         if (isAdmin) {
-            targetLink = "/fb_group/fb_group_list.html";
+            targetLink = "/dashboard/overview.html";
         } else if (isPartnerAdmin) {
-            targetLink = "/fb-group-post/list";
+            targetLink = "/dashboard/overview.html";
         } else if (isPartnerUser) {
             targetLink = "/ctv/";
         } else if (isTelesales) {
